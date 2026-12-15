@@ -3,6 +3,7 @@ import ObjectMap from "./objectmap";
 import GameObject from "./gameobject";
 import Ant from "./ant";
 import Sugar from "./objects/sugar";
+import Nest from "./objects/nest";
 
 export class AntGame {
   width: number;
@@ -75,7 +76,7 @@ export class AntGame {
       for (let j = 0; j < objCount; j++) {
         const obj = this.objects[j];
         if (!obj.deleted) {
-          if (obj.constructor.name === "Sugar") activeSugar++;
+          if (obj instanceof Sugar) activeSugar++;
           obj.step();
         }
       }
@@ -131,7 +132,7 @@ export class AntGame {
 
   // get an ant nest from the objects
   get_nest(): GameObject | undefined {
-    for (const obj of this.objects) if (obj.constructor.name === "Nest") return obj;
+    for (const obj of this.objects) if (obj instanceof Nest && !obj.deleted) return obj;
     return undefined;
   }
 
