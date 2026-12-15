@@ -3,6 +3,8 @@ import { game } from "../game";
 import { respawnEvolvedAnt } from "../evolution";
 import type Ant from "../ant";
 
+const FOOD_PER_ANT = 3;
+
 export default class Nest extends GameObject {
   scentStrength: number;
   food: number;
@@ -24,8 +26,8 @@ export default class Nest extends GameObject {
       if (ant.cargo == "sugar") {
         ant.deploy_sugar();
         this.food++;
-        if (this.waitingCorpses.length > 0 && this.food > 0) {
-          this.food--;
+        if (this.waitingCorpses.length > 0 && this.food >= FOOD_PER_ANT) {
+          this.food -= FOOD_PER_ANT;
           const waiting = this.waitingCorpses.pop()!;
           respawnEvolvedAnt(waiting);
         }
@@ -35,8 +37,8 @@ export default class Nest extends GameObject {
         ant.cargo = null;
         ant.idle = true;
         ant.direction += Math.PI;
-        if (this.food > 0) {
-          this.food--;
+        if (this.food >= FOOD_PER_ANT) {
+          this.food -= FOOD_PER_ANT;
           respawnEvolvedAnt(corpse);
         } else {
           corpse.carriedBy = null;
