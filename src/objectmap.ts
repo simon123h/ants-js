@@ -1,6 +1,8 @@
 // discretized grid for efficient object collision detection
 import GameObject from "./gameobject";
 
+const EMPTY: GameObject[] = [];
+
 export default class ObjectMap {
   resolution: number;
   memory: GameObject[][][];
@@ -15,7 +17,7 @@ export default class ObjectMap {
     const xi = Math.floor(x / this.resolution);
     const yi = Math.floor(y / this.resolution);
     if (typeof this.memory[xi] == "undefined" || typeof this.memory[xi][yi] == "undefined") {
-      return [];
+      return EMPTY;
     }
     return this.memory[xi][yi];
   }
