@@ -40,10 +40,16 @@ window.onload = function () {
   }
 };
 
+let simMs = 0;
+let drawMs = 0;
+let scentMs = 0;
+
 // start the game and visualization loops
 function start_game() {
   setInterval(function () {
+    const t0 = performance.now();
     game.step();
+    simMs = simMs * 0.9 + (performance.now() - t0) * 0.1;
   }, 20);
 
   // resize canvases on window resize only
@@ -65,8 +71,13 @@ function start_game() {
 
   // Use requestAnimationFrame for drawing at the browser's repaint frequency.
   const drawLoop = () => {
+    const t0 = performance.now();
     redraw();
+    const t1 = performance.now();
     overlay();
+    const t2 = performance.now();
+    drawMs = drawMs * 0.9 + (t1 - t0) * 0.1;
+    scentMs = scentMs * 0.9 + (t2 - t1) * 0.1;
     requestAnimationFrame(drawLoop);
   };
   requestAnimationFrame(drawLoop);
@@ -108,7 +119,11 @@ function renderStats() {
   const time = (now - game.stats.start_time) / 1000;
   const rate = (game.stats.rel_score / time).toFixed(1);
   const score = game.stats.score.toFixed(0);
-  statsbox.innerHTML = `Total sugar: ${score}<br>Sugar/sec: ${rate}<br>FPS: ${currentFps}`;
+  statsbox.innerHTML =
+    `Total sugar: ${score}<br>` +
+    `Sugar/sec: ${rate}<br>` +
+    `FPS: ${currentFps}<br>` +
+    `Sim: ${simMs.toFixed(2)}ms | Draw: ${drawMs.toFixed(2)}ms | Scent: ${scentMs.toFixed(2)}ms`;
 }
 
 // draw the scent overlay
