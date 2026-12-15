@@ -23,7 +23,11 @@ Define the environment's scent field model used by ants for indirect communicati
 - Out-of-bounds reads **MUST** safely return `0` without throwing.
 - Scent update/evaporation **MUST** be independent of frame rate or rendering.
 
-## 4. Acceptance Criteria (Testable)
+## 4. Environmental Parameters (Tunable)
+
+- `diffusivity` ($D$, px²/step) and `decayRate` ($\lambda$) are **environmental parameters** (distinct from evolvable ant "brain" parameters) that strongly shape trail persistence and spread.
+
+## 5. Acceptance Criteria (Testable)
 
 - [ ] Depositing scent increases cell value and is clamped at `maxScent`.
 - [ ] Calling `evaporate()` reduces non-zero scent values and eventually decays them to `0`.
