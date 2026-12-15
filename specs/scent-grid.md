@@ -15,7 +15,7 @@ Define the environment's scent field model used by ants for indirect communicati
 - **Operations:**
   - `deposit(x, y, channel, amount)`: Adds scent to a cell (clamped to a configured maximum).
   - `sample(x, y, channel)`: Returns the scent intensity at a cell (or `0` out of bounds).
-  - `step()` / `evaporate()`: Decays all scent values over time (and optionally diffuses to neighbors) so stale trails fade.
+  - `step()` / `evaporate()`: Advances a discretized 2D diffusion–decay model ($\frac{\partial c}{\partial t} = D \nabla^2 c - \lambda c$) using a 5-point stencil on flat typed arrays, with explicit diffusion rate $D$ and decay rate $\lambda$ respecting numerical stability ($D \cdot \Delta t / \Delta x^2 \le 0.25$).
 
 ## 3. Requirements & Invariants
 
