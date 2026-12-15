@@ -148,7 +148,7 @@ export default class Ant extends GameObject {
     this.stats.hunger = 0;
     if (sugar.amount < 1) {
       game.remove_object(sugar);
-      game.add_object(new Sugar(), true);
+      game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
     }
   }
 
