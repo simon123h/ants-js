@@ -11,7 +11,7 @@ This directory follows the [arc42](https://arc42.org/) template to document the 
 5. **Building Block View** *(TBD)*
 6. **Runtime View** *(TBD)*
 7. **Deployment View** *(TBD)*
-8. **Crosscutting Concepts** *(TBD)*
+8. [Crosscutting Concepts](./08-crosscutting-concepts.md)
 9. **Architecture Decisions** *(TBD — consider ADRs in `docs/adr/`)*
 10. **Quality Requirements** *(TBD)*
 11. **Risks and Technical Debt** *(TBD)*
