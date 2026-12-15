@@ -138,8 +138,8 @@ function stepWindY(delta: number) {
       <span class="value">{{ state.score }}</span>
     </div>
     <div class="hud-row">
-      <span class="label">Rate</span>
-      <span class="value">{{ state.rate }}/s</span>
+      <span class="label">Sugar/s</span>
+      <span class="value">{{ state.rate }}</span>
     </div>
     <div class="hud-row clickable" title="Click to toggle frame budget" @click="showPerf = !showPerf">
       <span class="label">FPS</span>
