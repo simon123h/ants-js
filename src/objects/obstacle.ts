@@ -1,13 +1,11 @@
 import GameObject from "../gameobject";
-import Resources from "../resources";
 
 // Class for obstacles
 export default class Obstacle extends GameObject {
   constructor(x?: number, y?: number, width?: number, height?: number) {
     super();
-    this.x = x || window.innerWidth * Math.random();
-    this.y = y || window.innerHeight * Math.random();
-    this.image = Resources.get("obstacle");
+    this.x = x ?? 0;
+    this.y = y ?? 0;
     this.width = width || 90;
     this.height = height || 500;
   }

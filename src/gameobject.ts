@@ -1,19 +1,16 @@
-// Class for all objects
-import Resources from "./resources";
+// Base class for all simulation objects
 
 export default class GameObject {
   x: number;
   y: number;
   direction: number;
-  image: HTMLImageElement;
   width: number;
   height: number;
 
   constructor(x?: number, y?: number) {
-    this.x = x ?? window.innerWidth * Math.random(); // x position
-    this.y = y ?? window.innerHeight * Math.random(); // y position
+    this.x = x ?? 0; // x position
+    this.y = y ?? 0; // y position
     this.direction = 0; // orientation (rad)
-    this.image = Resources.get("default");
     this.width = 0;
     this.height = 0;
   }
@@ -26,15 +23,4 @@ export default class GameObject {
   // called if the object is probed by an ant
   leftProbeDetect(_ant: any): void {}
   rightProbeDetect(_ant: any): void {}
-
-  // draw the object onto the map
-  draw(context: CanvasRenderingContext2D): void {
-    const w = this.width || this.image.width;
-    const h = this.height || this.image.height;
-    context.save();
-    context.translate(this.x, this.y);
-    context.rotate(this.direction);
-    context.drawImage(this.image, -w / 2, -h / 2, w, h);
-    context.restore();
-  }
 }

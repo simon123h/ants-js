@@ -2,7 +2,6 @@ import GameObject from "./gameobject";
 import { game } from "./game";
 import { evolveAnts } from "./evolution";
 import Sugar from "./objects/sugar";
-import Resources from "./resources";
 
 // Class for ants
 export default class Ant extends GameObject {
@@ -22,8 +21,8 @@ export default class Ant extends GameObject {
 
   constructor(x?: number, y?: number, probeLength?: number) {
     super();
-    this.x = x || window.innerWidth * Math.random(); // x position
-    this.y = y || window.innerHeight * Math.random(); // y position
+    this.x = x || game.width * Math.random(); // x position
+    this.y = y || game.height * Math.random(); // y position
     this.rad = 10; // radius
     this.default_speed = 3; // motion speed
     this.default_speed *= 1 + 0.4 * (Math.random() - 0.5);
@@ -32,7 +31,6 @@ export default class Ant extends GameObject {
     this.cargo = null; // carried load
     this.idle = true; // is the ant idle?
     this.probeLength = probeLength || 24; // length of the probes
-    this.image = Resources.get("ant");
     this.width = 15;
     this.height = 15;
     this.collision_timeout = 0;
@@ -53,12 +51,12 @@ export default class Ant extends GameObject {
       this.y = this.rad / 2;
       this.direction = 2 * Math.PI * Math.random();
     }
-    if (this.x + this.rad / 2 > window.innerWidth) {
-      this.x = window.innerWidth - this.rad / 2;
+    if (this.x + this.rad / 2 > game.width) {
+      this.x = game.width - this.rad / 2;
       this.direction = 2 * Math.PI * Math.random();
     }
-    if (this.y + this.rad / 2 > window.innerHeight) {
-      this.y = window.innerHeight - this.rad / 2;
+    if (this.y + this.rad / 2 > game.height) {
+      this.y = game.height - this.rad / 2;
       this.direction = 2 * Math.PI * Math.random();
     }
     // TODO: do not make this random-based for performance reasons
@@ -77,7 +75,6 @@ export default class Ant extends GameObject {
     if (this.stats.days_wo_nest > 10000) {
       this.idle = true;
       this.cargo = null;
-      this.image.src = "res/ant.png";
       this.stats.days_wo_nest = 0;
       console.log("dropped sugar");
     }
@@ -140,7 +137,6 @@ export default class Ant extends GameObject {
 
   // carry some sugar
   take_sugar(sugar: Sugar): void {
-    this.image = Resources.get("antWithSugar");
     this.direction += Math.PI;
     this.idle = false;
     this.cargo = "sugar";
@@ -156,7 +152,6 @@ export default class Ant extends GameObject {
   // deploy sugar at nest
   deploy_sugar(): void {
     if (this.cargo != "sugar") return;
-    this.image = Resources.get("ant");
     this.idle = true;
     this.direction += Math.PI;
     this.cargo = null;
@@ -172,7 +167,6 @@ export default class Ant extends GameObject {
     if (!nest) return; // Add check
     this.cargo = null;
     this.idle = true;
-    this.image = Resources.get("ant");
     this.x = nest.x;
     this.y = nest.y;
     this.stats.score = 0;

@@ -3,13 +3,13 @@ import Nest from "../src/objects/nest";
 import Sugar from "../src/objects/sugar";
 import Obstacle from "../src/objects/obstacle";
 import Slowzone from "../src/objects/slowzone";
+import { drawObject } from "../src/render/canvas-renderer";
 
 describe("Game Objects", () => {
   it("Nest should initialize correctly", () => {
     const nest = new Nest(50, 50);
     expect(nest.x).toBe(50);
     expect(nest.y).toBe(50);
-    expect(nest.image.src).toContain("res/nest.png");
   });
 
   it("Sugar should initialize correctly", () => {
@@ -60,7 +60,7 @@ describe("Game Objects", () => {
       textAlign: "",
       fillText: () => {},
     } as unknown as CanvasRenderingContext2D;
-    expect(() => sugar.draw(context)).not.toThrow();
+    expect(() => drawObject(context, sugar)).not.toThrow();
   });
 
   it("Obstacle should initialize correctly", () => {

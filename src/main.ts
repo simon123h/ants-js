@@ -4,6 +4,7 @@ import Slowzone from "./objects/slowzone";
 import Sugar from "./objects/sugar";
 import Nest from "./objects/nest";
 import Ant from "./ant";
+import { drawObject, drawScent } from "./render/canvas-renderer";
 
 // global variable for the current game
 // var game = null;
@@ -14,11 +15,11 @@ window.onload = function () {
   // game = new AntGame();
   start_game();
   // generate objects in the game
-  for (let i = 0; i < 2; i++) game.add_object(new Obstacle());
-  for (let i = 0; i < 1; i++) game.add_object(new Slowzone());
+  for (let i = 0; i < 2; i++) game.add_object(new Obstacle(game.width * Math.random(), game.height * Math.random()));
+  for (let i = 0; i < 1; i++) game.add_object(new Slowzone(game.width * Math.random(), game.height * Math.random()));
   // for (let i = 0; i < 0; i++) game.add_object(new Portal());
-  for (let i = 0; i < 3; i++) game.add_object(new Sugar(), true);
-  const nest = new Nest();
+  for (let i = 0; i < 3; i++) game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
+  const nest = new Nest(game.width * Math.random(), game.height * Math.random());
   game.add_object(nest, true);
   for (let i = 0; i < 80; i++) game.add_object(new Ant(nest.x, nest.y, 24));
 
@@ -84,7 +85,7 @@ function redraw() {
 
   // canvas dimensions are managed on resize; just clear using current size
   context.clearRect(0, 0, canvas.width || window.innerWidth, canvas.height || window.innerHeight);
-  for (const obj of game.objects) obj.draw(context);
+  for (const obj of game.objects) drawObject(context, obj);
   game.show_stats();
 }
 
@@ -98,7 +99,7 @@ function overlay() {
   // canvas dimensions are managed on resize; just clear using current size
   context.clearRect(0, 0, canvas.width || window.innerWidth, canvas.height || window.innerHeight);
   if (!game.settings.scent_view) return;
-  for (const a in game.scents) game.scents[a].draw(context);
+  for (const a in game.scents) drawScent(context, game.scents[a]);
 
   // draw the ObjectMap (for debugging)
   // game.objMap.draw(context);

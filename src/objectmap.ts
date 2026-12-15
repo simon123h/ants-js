@@ -53,19 +53,7 @@ export default class ObjectMap {
     this.memory = [];
     for (const obj of objects) {
       if (obj.constructor.name === "Ant") continue;
-      this.pushArea(obj.x, obj.y, obj.width || obj.image.width, obj.height || obj.image.height, obj);
-    }
-  }
-
-  // draw the object map (for debugging purposes)
-  draw(context: CanvasRenderingContext2D): void {
-    for (let i = 0; i < this.memory.length; i++) {
-      if (typeof this.memory[i] != "undefined")
-        for (let j = 0; j < this.memory[i].length; j++) {
-          if (typeof this.memory[i][j] != "undefined") context.fillStyle = "#F00";
-          else context.fillStyle = "#FFF";
-          context.fillRect(i * this.resolution, j * this.resolution, this.resolution, this.resolution);
-        }
+      this.pushArea(obj.x, obj.y, obj.width, obj.height, obj);
     }
   }
 }

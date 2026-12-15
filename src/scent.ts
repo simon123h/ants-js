@@ -8,14 +8,20 @@ export default class Scent {
   data: Float32Array;
   temp: Float32Array;
 
-  constructor(res: number, color: string, max: number) {
+  constructor(
+    res: number,
+    color: string,
+    max: number,
+    worldWidth: number = typeof window !== "undefined" ? window.innerWidth : 800,
+    worldHeight: number = typeof window !== "undefined" ? window.innerHeight : 600,
+  ) {
     this.resolution = res; // resolution of the grid in px
     this.color = color; // color for visualization
     this.max = max; // max value for visualization
 
     // compute grid size and allocate flat buffers
-    this.gridW = Math.ceil(window.innerWidth / this.resolution) + 1;
-    this.gridH = Math.ceil(window.innerHeight / this.resolution) + 1;
+    this.gridW = Math.ceil(worldWidth / this.resolution) + 1;
+    this.gridH = Math.ceil(worldHeight / this.resolution) + 1;
     const size = this.gridW * this.gridH;
     this.data = new Float32Array(size);
     this.temp = new Float32Array(size);
@@ -90,20 +96,5 @@ export default class Scent {
     }
   }
 
-  // visualize the scent
-  draw(context: CanvasRenderingContext2D): void {
-    context.fillStyle = this.color;
-    const w = this.gridW;
-    const res = this.resolution;
-    for (let idx = 0; idx < this.data.length; idx++) {
-      let val = this.data[idx] / this.max;
-      if (val <= 0) continue;
-      if (val > 1) val = 1;
-      const gx = idx % w;
-      const gy = Math.floor(idx / w);
-      context.globalAlpha = val * 0.5;
-      context.fillRect(gx * res, gy * res, res, res);
-    }
-    context.globalAlpha = 1;
-  }
+  // visualize the scent -> moved to src/render/canvas-renderer.ts
 }

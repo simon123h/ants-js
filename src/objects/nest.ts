@@ -1,15 +1,13 @@
 import GameObject from "../gameobject";
 import { game } from "../game";
-import Resources from "../resources";
 
 export default class Nest extends GameObject {
   scentStrength: number;
 
   constructor(x?: number, y?: number) {
     super();
-    this.x = x || window.innerWidth * Math.random();
-    this.y = y || window.innerHeight * Math.random();
-    this.image = Resources.get("nest");
+    this.x = x ?? 0;
+    this.y = y ?? 0;
     this.width = 120;
     this.height = 120;
     this.scentStrength = 2;

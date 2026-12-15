@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import GameObject from "../src/gameobject";
+import { drawObject } from "../src/render/canvas-renderer";
 
 describe("GameObject", () => {
   it("should initialize with given coordinates", () => {
@@ -38,6 +39,6 @@ describe("GameObject", () => {
       restore: () => {},
     } as unknown as CanvasRenderingContext2D;
 
-    expect(() => obj.draw(context)).not.toThrow();
+    expect(() => drawObject(context, obj)).not.toThrow();
   });
 });

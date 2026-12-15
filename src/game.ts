@@ -4,6 +4,8 @@ import GameObject from "./gameobject";
 import Ant from "./ant";
 
 export class AntGame {
+  width: number;
+  height: number;
   objects: GameObject[];
   scents: {
     ant: Scent;
@@ -23,14 +25,19 @@ export class AntGame {
     start_time?: number;
   };
 
-  constructor() {
+  constructor(
+    width: number = typeof window !== "undefined" ? window.innerWidth : 800,
+    height: number = typeof window !== "undefined" ? window.innerHeight : 600,
+  ) {
+    this.width = width;
+    this.height = height;
     // array of objects in the game (including ants)
     this.objects = [];
     // array of scents in the game
     this.scents = {
-      ant: new Scent(15, "rgb(255, 0, 0)", 80),
-      nest: new Scent(15, "rgb(220, 220, 0)", 30),
-      sugar: new Scent(15, "rgb(0, 0, 255)", 37),
+      ant: new Scent(15, "rgb(255, 0, 0)", 80, this.width, this.height),
+      nest: new Scent(15, "rgb(220, 220, 0)", 30, this.width, this.height),
+      sugar: new Scent(15, "rgb(0, 0, 255)", 37, this.width, this.height),
     };
 
     // the interval for the game loop
@@ -62,8 +69,8 @@ export class AntGame {
     // do not place objects onto each other if prevent_collisions == true
     while (prevent_collisions && n < 100 && this.objMap.get(obj.x, obj.y).length > 0) {
       n++;
-      obj.x = window.innerWidth * Math.random();
-      obj.y = window.innerHeight * Math.random();
+      obj.x = this.width * Math.random();
+      obj.y = this.height * Math.random();
     }
     this.objects.push(obj);
     this.objMap.rebuild(this.objects);
