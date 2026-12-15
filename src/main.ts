@@ -1,4 +1,6 @@
+import { createApp, reactive } from "vue";
 import { game } from "./game";
+import HudOverlay from "./ui/HudOverlay.vue";
 import Obstacle from "./objects/obstacle";
 import Slowzone from "./objects/slowzone";
 import Sugar from "./objects/sugar";
@@ -69,12 +71,7 @@ function start_game() {
 
   const statsbox = document.getElementById("stats");
   if (statsbox) {
-    statsbox.style.cursor = "pointer";
-    statsbox.title = "Click to toggle performance details";
-    statsbox.addEventListener("click", () => {
-      showPerfDetails = !showPerfDetails;
-      updateStatsBox(performance.now());
-    });
+    createApp(HudOverlay, hudState).mount(statsbox);
   }
 
   // Use requestAnimationFrame for simulation + drawing at the browser's repaint frequency.
@@ -115,35 +112,32 @@ function redraw() {
   renderStats();
 }
 
+const hudState = reactive({
+  score: "0",
+  rate: "0.0",
+  fps: 0,
+  simPct: 0,
+  drawPct: 0,
+  scentPct: 0,
+});
+
 function renderStats() {
   frameCount++;
   const now = performance.now();
   const elapsed = now - lastFpsTime;
   if (elapsed >= 500) {
-    currentFps = Math.round((frameCount * 1000) / elapsed);
-    simPct = Math.round((simMs / 16.67) * 100);
-    drawPct = Math.round((drawMs / 16.67) * 100);
-    scentPct = Math.round((scentMs / 16.67) * 100);
+    hudState.fps = Math.round((frameCount * 1000) / elapsed);
+    hudState.simPct = Math.round((simMs / 16.67) * 100);
+    hudState.drawPct = Math.round((drawMs / 16.67) * 100);
+    hudState.scentPct = Math.round((scentMs / 16.67) * 100);
+    if (game.stats.start_time) {
+      const time = (now - game.stats.start_time) / 1000;
+      hudState.rate = (game.stats.rel_score / time).toFixed(1);
+      hudState.score = game.stats.score.toFixed(0);
+    }
     frameCount = 0;
     lastFpsTime = now;
-    updateStatsBox(now);
   }
-}
-
-function updateStatsBox(now: number) {
-  const statsbox = document.getElementById("stats");
-  if (!statsbox || !game.stats.start_time) return;
-  const time = (now - game.stats.start_time) / 1000;
-  const rate = (game.stats.rel_score / time).toFixed(1);
-  const score = game.stats.score.toFixed(0);
-  const details = showPerfDetails
-    ? `<br>Sim: ${simPct}% | Draw: ${drawPct}% | Scent: ${scentPct}%`
-    : "";
-  statsbox.innerHTML =
-    `Total sugar: ${score}<br>` +
-    `Sugar/sec: ${rate}<br>` +
-    `FPS: ${currentFps}` +
-    details;
 }
 
 // draw the scent overlay
