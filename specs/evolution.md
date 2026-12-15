@@ -17,9 +17,9 @@ Each ant carries a set of heritable behavioral parameters, such as:
 ## 3. Fitness & Selection
 
 - **Fitness Signal:** Productivity is measured by foraging success (e.g., sugar collected/delivered to the nest, efficiency over lifetime).
-- **Selection Pressure:**
-  - Unproductive ants (e.g., those that fail to find/return sugar within their lifespan or underperform the colony) are culled/respawned.
-  - Productive ants survive longer and/or pass their parameters to new ants.
+- **Selection Pressure (Steady-State):**
+  - Unproductive ants (e.g., those that exceed a `maxHunger` / `maxAge` threshold without finding or delivering sugar) are retired **individually** rather than in batch wipes.
+  - Productive ants survive longer and act as parents when unproductive ants are respawned at the nest with mutated parameters.
 - **Variation:** Offspring inherit parameters from successful ants with small random mutations so the colony can explore new strategies.
 
 ## 4. Requirements & Invariants

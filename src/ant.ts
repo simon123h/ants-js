@@ -1,6 +1,6 @@
 import GameObject from "./gameobject";
 import { game } from "./game";
-import { evolveAnts } from "./evolution";
+import { respawnEvolvedAnt } from "./evolution";
 import Sugar from "./objects/sugar";
 
 // Class for ants
@@ -74,6 +74,12 @@ export default class Ant extends GameObject {
       this.stats.days_wo_nest = 0;
       console.log("dropped sugar");
     }
+
+    // retire and respawn unproductive ants individually
+    this.stats.hunger = (this.stats.hunger ?? 0) + 1;
+    if (this.stats.hunger > 5000) {
+      respawnEvolvedAnt(this);
+    }
   }
 
   // pick up scents and make movement decisions based on the scents around it
@@ -144,7 +150,6 @@ export default class Ant extends GameObject {
     if (sugar.amount < 1) {
       game.remove_object(sugar);
       game.add_object(new Sugar(), true);
-      evolveAnts(20);
     }
   }
 
