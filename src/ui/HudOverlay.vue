@@ -64,15 +64,21 @@ function faster() {
   }
 }
 
-function updateWindX(val: number) {
-  windX.value = val;
-  for (const key in game.scents) game.scents[key].windX = val;
+const WIND_STEP = 0.25;
+const WIND_MIN = -1;
+const WIND_MAX = 1;
+
+function stepWindX(delta: number) {
+  const next = Math.max(WIND_MIN, Math.min(WIND_MAX, Number((windX.value + delta).toFixed(2))));
+  windX.value = next;
+  for (const key in game.scents) game.scents[key].windX = next;
   saveSettings();
 }
 
-function updateWindY(val: number) {
-  windY.value = val;
-  for (const key in game.scents) game.scents[key].windY = val;
+function stepWindY(delta: number) {
+  const next = Math.max(WIND_MIN, Math.min(WIND_MAX, Number((windY.value + delta).toFixed(2))));
+  windY.value = next;
+  for (const key in game.scents) game.scents[key].windY = next;
   saveSettings();
 }
 </script>
@@ -102,12 +108,13 @@ function updateWindY(val: number) {
     </button>
 
     <div v-if="showControls" class="controls">
-      <label class="control-item">
-        <span>Scent overlay</span>
-        <input type="checkbox" :checked="scentView" @change="toggleScentView" />
-      </label>
-      <div class="speed-controls">
+      <div class="action-row">
         <button class="speed-btn" @click="togglePause">{{ state.paused ? "▶ Play" : "⏸ Pause" }}</button>
+        <button class="speed-btn" @click="onNewGame?.()">↻ New</button>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Speed</span>
         <div class="speed-stepper">
           <button class="stepper-btn" :disabled="state.speed <= SPEED_LEVELS[0]" @click="slower">−</button>
           <span class="speed-label">{{ state.speed }}×</span>
@@ -120,29 +127,30 @@ function updateWindY(val: number) {
           </button>
         </div>
       </div>
-      <label class="control-item">
-        <span>Wind X ({{ windX.toFixed(2) }})</span>
-        <input
-          type="range"
-          min="-2"
-          max="2"
-          step="0.25"
-          :value="windX"
-          @input="updateWindX(Number(($event.target as HTMLInputElement).value))"
-        />
+
+      <div class="wind-row">
+        <div class="wind-item">
+          <span class="control-label">Wind X</span>
+          <div class="speed-stepper">
+            <button class="stepper-btn" :disabled="windX <= WIND_MIN" @click="stepWindX(-WIND_STEP)">−</button>
+            <span class="speed-label">{{ windX.toFixed(2) }}</span>
+            <button class="stepper-btn" :disabled="windX >= WIND_MAX" @click="stepWindX(WIND_STEP)">+</button>
+          </div>
+        </div>
+        <div class="wind-item">
+          <span class="control-label">Wind Y</span>
+          <div class="speed-stepper">
+            <button class="stepper-btn" :disabled="windY <= WIND_MIN" @click="stepWindY(-WIND_STEP)">−</button>
+            <span class="speed-label">{{ windY.toFixed(2) }}</span>
+            <button class="stepper-btn" :disabled="windY >= WIND_MAX" @click="stepWindY(WIND_STEP)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="control-row">
+        <span class="control-label">Scent overlay</span>
+        <input type="checkbox" :checked="scentView" @change="toggleScentView" />
       </label>
-      <label class="control-item">
-        <span>Wind Y ({{ windY.toFixed(2) }})</span>
-        <input
-          type="range"
-          min="-2"
-          max="2"
-          step="0.25"
-          :value="windY"
-          @input="updateWindY(Number(($event.target as HTMLInputElement).value))"
-        />
-      </label>
-      <button class="toggle-btn" @click="onNewGame?.()">↻ New Game</button>
     </div>
   </div>
 </template>
@@ -225,24 +233,37 @@ function updateWindY(val: number) {
   gap: 8px;
 }
 
-.control-item {
+.action-row {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 12px;
-  color: #cbd5e1;
+  gap: 6px;
 }
 
-.control-item input[type="range"] {
-  width: 100%;
-  accent-color: #38bdf8;
+.action-row .speed-btn {
+  flex: 1;
 }
 
-.speed-controls {
+.control-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.control-label {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.wind-row {
+  display: flex;
+  gap: 8px;
+}
+
+.wind-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
 }
 
 .speed-btn {
