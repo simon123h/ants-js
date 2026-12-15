@@ -107,14 +107,15 @@ export default class Ant extends GameObject {
     else if (leftVal < rightVal) this.direction += Math.random() * 0.2;
   }
 
-  // emit ant scent (scaled by 0.25 to match previous 25% per-tick rate)
+  // emit ant scent proportional to distance moved (constant linear density)
   emitAntScent(): void {
-    game.scents.ant.push(this.x, this.y, this.scentStrength * 0.25);
+    const distFactor = this.speed / 3;
+    game.scents.ant.push(this.x, this.y, this.scentStrength * 0.25 * distFactor);
     if (this.cargo == "sugar") {
-      game.scents.sugar.push(this.x, this.y, 0.75);
+      game.scents.sugar.push(this.x, this.y, 0.75 * distFactor);
     }
     if (this.idle == true) {
-      game.scents.nest.push(this.x, this.y, 0.25);
+      game.scents.nest.push(this.x, this.y, 0.25 * distFactor);
     }
   }
 
