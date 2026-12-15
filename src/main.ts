@@ -12,6 +12,7 @@ import { drawObject, drawScents } from "./render/canvas-renderer";
 // var game = null;
 (window as any).game = game;
 
+const STORAGE_WORLD_KEY = "ants-js:world";
 let initialAntCount = 80;
 const STORAGE_SETTINGS_KEY = "ants-js:settings";
 
