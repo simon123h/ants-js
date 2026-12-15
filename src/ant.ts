@@ -59,13 +59,8 @@ export default class Ant extends GameObject {
       this.y = game.height - this.rad / 2;
       this.direction = 2 * Math.PI * Math.random();
     }
-    // TODO: do not make this random-based for performance reasons
-    if (Math.random() < 0.25) {
-      this.emitAntScent();
-    }
-    if (Math.random() < 0.4) {
-      this.nose();
-    }
+    this.emitAntScent();
+    this.nose();
     this.detectObjects();
     // decrease collision timeout counter
     if (this.collision_timeout > 0) this.collision_timeout--;
@@ -102,18 +97,18 @@ export default class Ant extends GameObject {
     const minScent = 0.01;
     if (leftVal < minScent) leftVal = 0;
     if (rightVal < minScent) rightVal = 0;
-    if (leftVal > rightVal) this.direction -= Math.random() * 0.5;
-    else if (leftVal < rightVal) this.direction += Math.random() * 0.5;
+    if (leftVal > rightVal) this.direction -= Math.random() * 0.2;
+    else if (leftVal < rightVal) this.direction += Math.random() * 0.2;
   }
 
-  // emit ant scent
+  // emit ant scent (scaled by 0.25 to match previous 25% per-tick rate)
   emitAntScent(): void {
-    game.scents.ant.push(this.x, this.y, this.scentStrength);
+    game.scents.ant.push(this.x, this.y, this.scentStrength * 0.25);
     if (this.cargo == "sugar") {
-      game.scents.sugar.push(this.x, this.y, 3);
+      game.scents.sugar.push(this.x, this.y, 0.75);
     }
     if (this.idle == true) {
-      game.scents.nest.push(this.x, this.y, 1);
+      game.scents.nest.push(this.x, this.y, 0.25);
     }
   }
 

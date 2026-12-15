@@ -89,39 +89,6 @@ describe("Ant", () => {
     randomSpy.mockRestore();
   });
 
-  it("should skip random behaviors when probability not met", () => {
-    // Force Math.random to return 0.99 to skip checks
-    const randomSpy = vi.spyOn(Math, "random").mockReturnValue(0.99);
-
-    const ant = new Ant(100, 100);
-    const emitSpy = vi.spyOn(ant, "emitAntScent");
-    const noseSpy = vi.spyOn(ant, "nose");
-
-    ant.step();
-
-    expect(emitSpy).not.toHaveBeenCalled();
-    expect(noseSpy).not.toHaveBeenCalled();
-
-    randomSpy.mockRestore();
-  });
-
-  it("should execute partial random behaviors (0.3)", () => {
-    // 0.3 < 0.25 is false (skip emit)
-    // 0.3 < 0.4 is true (do nose)
-    const randomSpy = vi.spyOn(Math, "random").mockReturnValue(0.3);
-
-    const ant = new Ant(100, 100);
-    const emitSpy = vi.spyOn(ant, "emitAntScent");
-    const noseSpy = vi.spyOn(ant, "nose");
-
-    ant.step();
-
-    expect(emitSpy).not.toHaveBeenCalled();
-    expect(noseSpy).toHaveBeenCalled();
-
-    randomSpy.mockRestore();
-  });
-
   it("should emit correct scent based on state", () => {
     const ant = new Ant(100, 100);
 
