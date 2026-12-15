@@ -118,7 +118,7 @@ export default class Ant extends GameObject {
     const rightY = this.y + range * (2 * epY - enY);
     let leftVal = game.scents.ant.get(leftX, leftY);
     let rightVal = game.scents.ant.get(rightX, rightY);
-    const aim = this.cargo == "sugar" ? "nest" : "sugar";
+    const aim = this.cargo !== null ? "nest" : "sugar";
     leftVal += game.scents[aim].get(leftX, leftY);
     rightVal += game.scents[aim].get(rightX, rightY);
     const minScent = 0.01;
