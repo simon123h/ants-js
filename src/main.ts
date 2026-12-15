@@ -75,10 +75,11 @@ function start_game() {
 
   const statsbox = document.getElementById("stats");
   if (statsbox) {
-    statsbox.addEventListener("click", (e) => {
-      if ((e.target as HTMLElement)?.id === "fps-toggle") {
-        showPerfDetails = !showPerfDetails;
-      }
+    statsbox.style.cursor = "pointer";
+    statsbox.title = "Click to toggle performance details";
+    statsbox.addEventListener("click", () => {
+      showPerfDetails = !showPerfDetails;
+      updateStatsBox(performance.now());
     });
   }
 
@@ -128,8 +129,11 @@ function renderStats() {
     scentPct = Math.round((scentMs / 16.67) * 100);
     frameCount = 0;
     lastFpsTime = now;
+    updateStatsBox(now);
   }
+}
 
+function updateStatsBox(now: number) {
   const statsbox = document.getElementById("stats");
   if (!statsbox || !game.stats.start_time) return;
   const time = (now - game.stats.start_time) / 1000;
@@ -141,7 +145,7 @@ function renderStats() {
   statsbox.innerHTML =
     `Total sugar: ${score}<br>` +
     `Sugar/sec: ${rate}<br>` +
-    `<span id="fps-toggle" style="cursor:pointer" title="Click to toggle details">FPS: ${currentFps}</span>` +
+    `FPS: ${currentFps}` +
     details;
 }
 
