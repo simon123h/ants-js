@@ -134,7 +134,7 @@ function stepWindY(delta: number) {
       <span class="value">{{ state.aliveAnts }}</span>
     </div>
     <div class="hud-row">
-      <span class="label">Sugar</span>
+      <span class="label">Nest Sugar</span>
       <span class="value">{{ state.score }}</span>
     </div>
     <div class="hud-row">
