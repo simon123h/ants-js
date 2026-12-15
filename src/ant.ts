@@ -82,10 +82,10 @@ export default class Ant extends GameObject {
       this.stats.days_wo_nest = 0;
     }
 
-    // retire unproductive ants individually (lie dead for 10s before respawning)
+    // retire unproductive ants individually (lie dead for 20s before respawning)
     this.stats.hunger = (this.stats.hunger ?? 0) + 1;
     if (this.stats.hunger > 5000) {
-      this.deadTimer = 600;
+      this.deadTimer = 1200;
     }
   }
 
