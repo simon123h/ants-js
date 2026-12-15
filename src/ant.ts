@@ -25,7 +25,7 @@ export default class Ant extends GameObject {
     this.y = y || game.height * Math.random(); // y position
     this.rad = 10; // radius
     this.default_speed = 3; // motion speed
-    this.default_speed *= 1 + 0.4 * (Math.random() - 0.5);
+    this.default_speed *= 1 + 0.8 * (Math.random() - 0.5);
     this.speed = this.default_speed;
     this.direction = 2 * Math.PI * Math.random(); // motion direction
     this.cargo = null; // carried load
