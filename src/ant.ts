@@ -21,6 +21,7 @@ export default class Ant extends GameObject {
 
   constructor(x?: number, y?: number, probeLength?: number) {
     super();
+    this.isAgent = true;
     this.x = x || game.width * Math.random(); // x position
     this.y = y || game.height * Math.random(); // y position
     this.rad = 10; // radius

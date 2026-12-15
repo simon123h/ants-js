@@ -7,6 +7,7 @@ export default class GameObject {
   width: number;
   height: number;
   deleted: boolean;
+  isAgent: boolean;
 
   constructor(x?: number, y?: number) {
     this.x = x ?? 0; // x position
@@ -15,6 +16,7 @@ export default class GameObject {
     this.width = 0;
     this.height = 0;
     this.deleted = false;
+    this.isAgent = false;
   }
 
   // called at every step during the game loop

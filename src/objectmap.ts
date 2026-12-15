@@ -54,7 +54,7 @@ export default class ObjectMap {
   rebuild(objects: GameObject[]): void {
     this.memory = [];
     for (const obj of objects) {
-      if (obj.constructor.name === "Ant") continue;
+      if (obj.isAgent) continue;
       this.pushArea(obj.x, obj.y, obj.width, obj.height, obj);
     }
   }
