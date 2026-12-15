@@ -43,13 +43,16 @@ window.onload = function () {
 let simMs = 0;
 let drawMs = 0;
 let scentMs = 0;
+let simPct = 0;
+let drawPct = 0;
+let scentPct = 0;
 
 // start the game and visualization loops
 function start_game() {
   setInterval(function () {
     const t0 = performance.now();
     game.step();
-    simMs = simMs * 0.9 + (performance.now() - t0) * 0.1;
+    simMs = simMs * 0.95 + (performance.now() - t0) * 0.05;
   }, 20);
 
   // resize canvases on window resize only
@@ -76,8 +79,8 @@ function start_game() {
     const t1 = performance.now();
     overlay();
     const t2 = performance.now();
-    drawMs = drawMs * 0.9 + (t1 - t0) * 0.1;
-    scentMs = scentMs * 0.9 + (t2 - t1) * 0.1;
+    drawMs = drawMs * 0.95 + (t1 - t0) * 0.05;
+    scentMs = scentMs * 0.95 + (t2 - t1) * 0.05;
     requestAnimationFrame(drawLoop);
   };
   requestAnimationFrame(drawLoop);
@@ -110,6 +113,9 @@ function renderStats() {
   const elapsed = now - lastFpsTime;
   if (elapsed >= 500) {
     currentFps = Math.round((frameCount * 1000) / elapsed);
+    simPct = Math.round((simMs / 16.67) * 100);
+    drawPct = Math.round((drawMs / 16.67) * 100);
+    scentPct = Math.round((scentMs / 16.67) * 100);
     frameCount = 0;
     lastFpsTime = now;
   }
@@ -123,7 +129,7 @@ function renderStats() {
     `Total sugar: ${score}<br>` +
     `Sugar/sec: ${rate}<br>` +
     `FPS: ${currentFps}<br>` +
-    `Sim: ${simMs.toFixed(2)}ms | Draw: ${drawMs.toFixed(2)}ms | Scent: ${scentMs.toFixed(2)}ms`;
+    `Sim: ${simPct}% | Draw: ${drawPct}% | Scent: ${scentPct}%`;
 }
 
 // draw the scent overlay
