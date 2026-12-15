@@ -99,6 +99,9 @@ export default class Ant extends GameObject {
     const aim = this.cargo == "sugar" ? "nest" : "sugar";
     leftVal += game.scents[aim].get(leftX, leftY);
     rightVal += game.scents[aim].get(rightX, rightY);
+    const minScent = 0.01;
+    if (leftVal < minScent) leftVal = 0;
+    if (rightVal < minScent) rightVal = 0;
     if (leftVal > rightVal) this.direction -= Math.random() * 0.5;
     else if (leftVal < rightVal) this.direction += Math.random() * 0.5;
   }
