@@ -2,19 +2,22 @@
 import { ref } from "vue";
 import { game } from "../game";
 
-defineProps<{
+const props = defineProps<{
   score: string;
   rate: string;
   fps: number;
   simPct: number;
   drawPct: number;
   scentPct: number;
+  paused: boolean;
+  speed: number;
 }>();
+
+const SPEED_LEVELS = [0.1, 0.25, 0.5, 1, 2, 5, 10];
 
 const showPerf = ref(false);
 const showControls = ref(false);
 const scentView = ref(game.settings.scent_view);
-const substeps = ref(game.settings.substeps);
 const windX = ref(game.scents.ant.windX);
 const windY = ref(game.scents.ant.windY);
 
@@ -23,9 +26,18 @@ function toggleScentView() {
   game.settings.scent_view = scentView.value;
 }
 
-function updateSubsteps(val: number) {
-  substeps.value = val;
-  game.settings.substeps = val;
+function togglePause() {
+  (props as any).paused = !props.paused;
+}
+
+function slower() {
+  const idx = SPEED_LEVELS.indexOf(props.speed);
+  if (idx > 0) (props as any).speed = SPEED_LEVELS[idx - 1];
+}
+
+function faster() {
+  const idx = SPEED_LEVELS.indexOf(props.speed);
+  if (idx !== -1 && idx < SPEED_LEVELS.length - 1) (props as any).speed = SPEED_LEVELS[idx + 1];
 }
 
 function updateWindX(val: number) {
@@ -68,17 +80,18 @@ function updateWindY(val: number) {
         <span>Scent overlay</span>
         <input type="checkbox" :checked="scentView" @change="toggleScentView" />
       </label>
-      <label class="control-item">
-        <span>Speed ({{ substeps }}×)</span>
-        <input
-          type="range"
-          min="0"
-          max="5"
-          step="1"
-          :value="substeps"
-          @input="updateSubsteps(Number(($event.target as HTMLInputElement).value))"
-        />
-      </label>
+      <div class="speed-controls">
+        <button class="speed-btn" @click="togglePause">{{ paused ? "▶ Play" : "⏸ Pause" }}</button>
+        <button class="speed-btn" :disabled="speed <= SPEED_LEVELS[0]" @click="slower">−</button>
+        <span class="speed-label">{{ speed }}×</span>
+        <button
+          class="speed-btn"
+          :disabled="speed >= SPEED_LEVELS[SPEED_LEVELS.length - 1]"
+          @click="faster"
+        >
+          +
+        </button>
+      </div>
       <label class="control-item">
         <span>Wind X ({{ windX.toFixed(2) }})</span>
         <input
@@ -194,5 +207,38 @@ function updateWindY(val: number) {
 .control-item input[type="range"] {
   width: 100%;
   accent-color: #38bdf8;
+}
+
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.speed-btn {
+  padding: 3px 8px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8edf2;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.speed-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.speed-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.speed-label {
+  flex: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 12px;
 }
 </style>

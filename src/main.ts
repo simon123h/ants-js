@@ -77,7 +77,14 @@ function start_game() {
   // Use requestAnimationFrame for simulation + drawing at the browser's repaint frequency.
   const drawLoop = () => {
     const ts0 = performance.now();
-    game.step();
+    if (!hudState.paused) {
+      stepAccumulator += hudState.speed;
+      const steps = Math.floor(stepAccumulator);
+      stepAccumulator -= steps;
+      for (let i = 0; i < steps; i++) {
+        game.step();
+      }
+    }
     const t0 = performance.now();
     redraw();
     const t1 = performance.now();
@@ -119,7 +126,10 @@ const hudState = reactive({
   simPct: 0,
   drawPct: 0,
   scentPct: 0,
+  paused: false,
+  speed: 1,
 });
+let stepAccumulator = 0;
 
 function renderStats() {
   frameCount++;
