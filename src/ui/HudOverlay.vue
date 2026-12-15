@@ -84,15 +84,17 @@ function updateWindY(val: number) {
       </label>
       <div class="speed-controls">
         <button class="speed-btn" @click="togglePause">{{ state.paused ? "▶ Play" : "⏸ Pause" }}</button>
-        <button class="speed-btn" :disabled="state.speed <= SPEED_LEVELS[0]" @click="slower">−</button>
-        <span class="speed-label">{{ state.speed }}×</span>
-        <button
-          class="speed-btn"
-          :disabled="state.speed >= SPEED_LEVELS[SPEED_LEVELS.length - 1]"
-          @click="faster"
-        >
-          +
-        </button>
+        <div class="speed-stepper">
+          <button class="stepper-btn" :disabled="state.speed <= SPEED_LEVELS[0]" @click="slower">−</button>
+          <span class="speed-label">{{ state.speed }}×</span>
+          <button
+            class="stepper-btn"
+            :disabled="state.speed >= SPEED_LEVELS[SPEED_LEVELS.length - 1]"
+            @click="faster"
+          >
+            +
+          </button>
+        </div>
       </div>
       <label class="control-item">
         <span>Wind X ({{ windX.toFixed(2) }})</span>
@@ -214,30 +216,52 @@ function updateWindY(val: number) {
 .speed-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .speed-btn {
-  padding: 3px 8px;
+  padding: 4px 10px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   background: rgba(255, 255, 255, 0.1);
   color: #e8edf2;
   font-size: 12px;
   cursor: pointer;
 }
 
-.speed-btn:hover:not(:disabled) {
+.speed-btn:hover {
   background: rgba(255, 255, 255, 0.2);
 }
 
-.speed-btn:disabled {
+.speed-stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.stepper-btn {
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  color: #e8edf2;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stepper-btn:disabled {
   opacity: 0.35;
   cursor: default;
 }
 
 .speed-label {
-  flex: 1;
+  min-width: 34px;
   text-align: center;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
