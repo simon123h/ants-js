@@ -6,6 +6,8 @@ export default class Scent {
   diffusivity: number;
   diffusionRate: number;
   decayRate: number;
+  windX: number;
+  windY: number;
   gridW: number;
   gridH: number;
   data: Float32Array;
@@ -19,6 +21,8 @@ export default class Scent {
     worldHeight: number = typeof window !== "undefined" ? window.innerHeight : 600,
     diffusivity: number = 0.45,
     decayRate: number = 0.013,
+    windX: number = 0,
+    windY: number = 0,
   ) {
     this.resolution = res; // resolution of the grid in px
     this.color = color; // color for visualization
@@ -27,6 +31,8 @@ export default class Scent {
     this.diffusivity = Math.max(diffusivity, 0);
     this.diffusionRate = Math.min(this.diffusivity / (res * res), 0.25);
     this.decayRate = Math.min(Math.max(decayRate, 0), 1);
+    this.windX = windX;
+    this.windY = windY;
 
     // compute grid size and allocate flat buffers
     this.gridW = Math.ceil(worldWidth / this.resolution) + 1;
@@ -90,11 +96,9 @@ export default class Scent {
   }
 
   /**
-   * Advance the discretized 2D diffusion–decay PDE by `dt` steps:
-   *   ∂c/∂t = D ∇²c - λc
-   * using a 5-point stencil:
-   *   c_next = (c + α * (c_left + c_right + c_up + c_down - 4*c)) * (1 - λ)^dt
-   * where α = D * dt / Δx² (<= 0.25 for stability).
+   * Advance the discretized 2D advection–diffusion–decay PDE by `dt` steps:
+   *   ∂c/∂t = D ∇²c - v·∇c - λc
+   * using a 5-point stencil + 1st-order upwind advection.
    */
   step(dt: number = 1): void {
     const w = this.gridW;
@@ -102,6 +106,8 @@ export default class Scent {
     const data = this.data;
     const temp = this.temp;
     const alpha = Math.min((this.diffusivity * dt) / (this.resolution * this.resolution), 0.25);
+    const cx = Math.max(-0.5, Math.min(0.5, (this.windX * dt) / this.resolution));
+    const cy = Math.max(-0.5, Math.min(0.5, (this.windY * dt) / this.resolution));
     const decay = Math.pow(1 - this.decayRate, dt);
 
     // Boundary cells decay without diffusing out of bounds
@@ -113,7 +119,9 @@ export default class Scent {
         const idx = rowIndex + x;
         const center = data[idx];
         const laplacian = data[idx - 1] + data[idx + 1] + data[idx - w] + data[idx + w] - 4 * center;
-        temp[idx] = (center + alpha * laplacian) * decay;
+        const advX = cx >= 0 ? -cx * (center - data[idx - 1]) : -cx * (data[idx + 1] - center);
+        const advY = cy >= 0 ? -cy * (center - data[idx - w]) : -cy * (data[idx + w] - center);
+        temp[idx] = Math.max(0, (center + alpha * laplacian + advX + advY) * decay);
       }
     }
 
