@@ -116,13 +116,46 @@ window.onload = function () {
   // game.add_object(new Obstacle(window.innerWidth/2-25, -25, window.innerWidth+50, 50));
   // game.add_object(new Obstacle(window.innerWidth/2-25, window.innerHeight+25, window.innerWidth+60, 50));
 
-  // add new scent by clicking
+  // drag and drop non-ant objects, or click empty space to drop scent
   const frame = document.getElementById("frame");
   if (frame) {
+    let draggedObj: import("./gameobject").default | null = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let didDrag = false;
+
+    frame.addEventListener("mousedown", (e: MouseEvent) => {
+      const hits = game.objMap.get(e.pageX, e.pageY);
+      if (hits.length > 0) {
+        draggedObj = hits[hits.length - 1];
+        dragOffsetX = draggedObj.x - e.pageX;
+        dragOffsetY = draggedObj.y - e.pageY;
+        didDrag = false;
+        frame.style.cursor = "grabbing";
+      }
+    });
+
+    window.addEventListener("mousemove", (e: MouseEvent) => {
+      if (!draggedObj) return;
+      didDrag = true;
+      draggedObj.x = e.pageX + dragOffsetX;
+      draggedObj.y = e.pageY + dragOffsetY;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!draggedObj) return;
+      game.objMap.rebuild(game.objects);
+      saveWorldLayout();
+      draggedObj = null;
+      frame.style.cursor = "";
+    });
+
     frame.onclick = function (e: MouseEvent) {
-      const x = e.pageX;
-      const y = e.pageY;
-      game.scents.ant.push(x, y, 100);
+      if (didDrag) {
+        didDrag = false;
+        return;
+      }
+      game.scents.ant.push(e.pageX, e.pageY, 100);
     };
   }
 };
