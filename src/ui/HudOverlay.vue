@@ -130,16 +130,16 @@ function stepWindY(delta: number) {
 <template>
   <div class="hud" :class="{ 'hud-collapsed': !showControls }">
     <div class="hud-row">
+      <span class="label">Ants</span>
+      <span class="value">{{ state.aliveAnts }}</span>
+    </div>
+    <div class="hud-row">
       <span class="label">Sugar</span>
       <span class="value">{{ state.score }}</span>
     </div>
     <div class="hud-row">
       <span class="label">Rate</span>
       <span class="value">{{ state.rate }}/s</span>
-    </div>
-    <div class="hud-row">
-      <span class="label">Ants</span>
-      <span class="value">{{ state.aliveAnts }}</span>
     </div>
     <div class="hud-row clickable" title="Click to toggle frame budget" @click="showPerf = !showPerf">
       <span class="label">FPS</span>
