@@ -1,9 +1,12 @@
 import GameObject from "../gameobject";
 import { game } from "../game";
 import { respawnEvolvedAnt } from "../evolution";
+import type Ant from "../ant";
 
 export default class Nest extends GameObject {
   scentStrength: number;
+  food: number;
+  waitingCorpses: Ant[];
 
   constructor(x?: number, y?: number) {
     super();
@@ -12,18 +15,35 @@ export default class Nest extends GameObject {
     this.width = 120;
     this.height = 120;
     this.scentStrength = 2;
+    this.food = 0;
+    this.waitingCorpses = [];
   }
 
   detect(ant: any): void {
     if (ant.collision_timeout <= 0) {
-      if (ant.cargo == "sugar") ant.deploy_sugar();
-      else if (ant.cargo == "corpse" && ant.carryingCorpse) {
+      if (ant.cargo == "sugar") {
+        ant.deploy_sugar();
+        this.food++;
+        if (this.waitingCorpses.length > 0 && this.food > 0) {
+          this.food--;
+          const waiting = this.waitingCorpses.pop()!;
+          respawnEvolvedAnt(waiting);
+        }
+      } else if (ant.cargo == "corpse" && ant.carryingCorpse) {
         const corpse = ant.carryingCorpse;
         ant.carryingCorpse = null;
         ant.cargo = null;
         ant.idle = true;
         ant.direction += Math.PI;
-        respawnEvolvedAnt(corpse);
+        if (this.food > 0) {
+          this.food--;
+          respawnEvolvedAnt(corpse);
+        } else {
+          corpse.carriedBy = null;
+          corpse.x = this.x;
+          corpse.y = this.y;
+          this.waitingCorpses.push(corpse);
+        }
       }
       ant.collision_timeout = 10;
     }
