@@ -125,11 +125,12 @@ window.onload = function () {
     let didDrag = false;
 
     frame.addEventListener("mousedown", (e: MouseEvent) => {
-      const hits = game.objMap.get(e.pageX, e.pageY);
+      const hits = game.objMap.get(e.clientX, e.clientY);
       if (hits.length > 0) {
+        e.preventDefault();
         draggedObj = hits[hits.length - 1];
-        dragOffsetX = draggedObj.x - e.pageX;
-        dragOffsetY = draggedObj.y - e.pageY;
+        dragOffsetX = draggedObj.x - e.clientX;
+        dragOffsetY = draggedObj.y - e.clientY;
         didDrag = false;
         frame.style.cursor = "grabbing";
       }
@@ -138,8 +139,8 @@ window.onload = function () {
     window.addEventListener("mousemove", (e: MouseEvent) => {
       if (!draggedObj) return;
       didDrag = true;
-      draggedObj.x = e.pageX + dragOffsetX;
-      draggedObj.y = e.pageY + dragOffsetY;
+      draggedObj.x = e.clientX + dragOffsetX;
+      draggedObj.y = e.clientY + dragOffsetY;
     });
 
     window.addEventListener("mouseup", () => {

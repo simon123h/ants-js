@@ -10,6 +10,7 @@
 
 #overlay {
   position: absolute;
+  pointer-events: none;
   height: 100%;
   width: 100%;
   left: 0px;
