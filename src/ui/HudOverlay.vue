@@ -26,7 +26,7 @@ const scentView = ref(game.settings.scent_view);
 const windX = ref(game.scents.ant.windX);
 const windY = ref(game.scents.ant.windY);
 const antCount = ref(game.ants.length);
-const sugarCount = ref(game.objects.filter((o) => o instanceof Sugar && !o.deleted).length);
+const sugarCount = ref(game.settings.sugar_count);
 const sugarAmount = ref(game.settings.sugar_amount);
 
 function stepSugarAmount(delta: number) {
@@ -53,17 +53,11 @@ function stepAnts(delta: number) {
 }
 
 function stepSugar(delta: number) {
+  const next = Math.max(0, game.settings.sugar_count + delta);
+  game.settings.sugar_count = next;
+  sugarCount.value = next;
   if (delta > 0) {
-    for (let i = 0; i < delta; i++) {
-      game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
-    }
-    sugarCount.value += delta;
-  } else {
-    const sugars = game.objects.filter((o) => o instanceof Sugar && !o.deleted);
-    if (sugars.length > 0) {
-      game.remove_object(sugars[sugars.length - 1]);
-      sugarCount.value = Math.max(0, sugars.length - 1);
-    }
+    game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
   }
 }
 

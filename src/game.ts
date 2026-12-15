@@ -2,6 +2,7 @@ import Scent from "./scent";
 import ObjectMap from "./objectmap";
 import GameObject from "./gameobject";
 import Ant from "./ant";
+import Sugar from "./objects/sugar";
 
 export class AntGame {
   width: number;
@@ -21,6 +22,7 @@ export class AntGame {
     substeps: number;
     scent_interval: number;
     sugar_amount: number;
+    sugar_count: number;
   };
   private scentTick: number;
   stats: {
@@ -54,6 +56,7 @@ export class AntGame {
       substeps: 1,
       scent_interval: 4,
       sugar_amount: 250,
+      sugar_count: 3,
     };
     this.scentTick = 0;
     this.stats = {
@@ -67,10 +70,17 @@ export class AntGame {
     if (this.settings.substeps < 0) this.settings.substeps = 0;
     for (let i = 0; i < this.settings.substeps; i++) {
       this.compactObjects();
+      let activeSugar = 0;
       const objCount = this.objects.length;
       for (let j = 0; j < objCount; j++) {
         const obj = this.objects[j];
-        if (!obj.deleted) obj.step();
+        if (!obj.deleted) {
+          if (obj.constructor.name === "Sugar") activeSugar++;
+          obj.step();
+        }
+      }
+      if (activeSugar < this.settings.sugar_count && this.get_nest()) {
+        this.add_object(new Sugar(this.width * Math.random(), this.height * Math.random()), true);
       }
       this.scentTick++;
       if (this.scentTick >= this.settings.scent_interval) {
