@@ -7,6 +7,7 @@ export class AntGame {
   width: number;
   height: number;
   objects: GameObject[];
+  private _ants: Ant[];
   scents: {
     ant: Scent;
     nest: Scent;
@@ -35,6 +36,7 @@ export class AntGame {
     this.height = height;
     // array of objects in the game (including ants)
     this.objects = [];
+    this._ants = [];
     // array of scents in the game
     this.scents = {
       ant: new Scent(15, "rgb(255, 0, 0)", 80, this.width, this.height),
@@ -91,6 +93,7 @@ export class AntGame {
     }
     if (removed) {
       this.objects.length = writeIdx;
+      this._ants = this.objects.filter((o) => o instanceof Ant) as Ant[];
       this.objMap.rebuild(this.objects);
     }
   }
@@ -105,6 +108,7 @@ export class AntGame {
       obj.y = this.height * Math.random();
     }
     this.objects.push(obj);
+    if (obj instanceof Ant) this._ants.push(obj);
     this.objMap.rebuild(this.objects);
   }
 
@@ -120,7 +124,7 @@ export class AntGame {
   }
 
   get ants(): Ant[] {
-    return this.objects.filter((o) => o.constructor.name === "Ant") as Ant[];
+    return this._ants;
   }
 }
 
