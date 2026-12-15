@@ -40,7 +40,7 @@ export default class Ant extends GameObject {
 
   // make a step forward
   step(): void {
-    this.direction += (Math.random() - 0.5) * 0.35;
+    this.direction += (Math.random() - 0.5) * 0.7;
     this.x += this.speed * Math.cos(this.direction);
     this.y += this.speed * Math.sin(this.direction);
     // make sure the ant does not leave the window boundaries
