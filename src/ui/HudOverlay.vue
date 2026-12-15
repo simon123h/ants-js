@@ -33,6 +33,7 @@ function stepSugarAmount(delta: number) {
   const next = Math.max(50, sugarAmount.value + delta);
   sugarAmount.value = next;
   game.settings.sugar_amount = next;
+  saveSettings();
 }
 
 function stepAnts(delta: number) {
@@ -50,6 +51,7 @@ function stepAnts(delta: number) {
     }
   }
   antCount.value = Math.max(0, antCount.value + delta);
+  saveSettings();
 }
 
 function stepSugar(delta: number) {
@@ -59,6 +61,7 @@ function stepSugar(delta: number) {
   if (delta > 0) {
     game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
   }
+  saveSettings();
 }
 
 function saveSettings() {
@@ -70,6 +73,9 @@ function saveSettings() {
       paused: props.state.paused,
       windX: windX.value,
       windY: windY.value,
+      ant_count: antCount.value,
+      sugar_count: sugarCount.value,
+      sugar_amount: sugarAmount.value,
     }),
   );
 }

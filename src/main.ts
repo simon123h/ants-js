@@ -12,7 +12,7 @@ import { drawObject, drawScents } from "./render/canvas-renderer";
 // var game = null;
 (window as any).game = game;
 
-const STORAGE_WORLD_KEY = "ants-js:world";
+let initialAntCount = 80;
 const STORAGE_SETTINGS_KEY = "ants-js:settings";
 
 interface SavedObject {
@@ -52,7 +52,7 @@ function loadWorldLayout(): boolean {
       }
     }
     if (!nest) return false;
-    for (let i = 0; i < 80; i++) game.add_object(new Ant(nest.x, nest.y, 24));
+    for (let i = 0; i < initialAntCount; i++) game.add_object(new Ant(nest.x, nest.y, 24));
     return true;
   } catch {
     return false;
@@ -77,10 +77,10 @@ function initWorld() {
   resetSimulationState();
   for (let i = 0; i < 2; i++) game.add_object(new Obstacle(game.width * Math.random(), game.height * Math.random()));
   for (let i = 0; i < 1; i++) game.add_object(new Slowzone(game.width * Math.random(), game.height * Math.random()));
-  for (let i = 0; i < 3; i++) game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
+  for (let i = 0; i < game.settings.sugar_count; i++) game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
   const nest = new Nest(game.width * Math.random(), game.height * Math.random());
   game.add_object(nest, true);
-  for (let i = 0; i < 80; i++) game.add_object(new Ant(nest.x, nest.y, 24));
+  for (let i = 0; i < initialAntCount; i++) game.add_object(new Ant(nest.x, nest.y, 24));
   saveWorldLayout();
 }
 
@@ -98,6 +98,9 @@ function loadSettings() {
     if (typeof s.windY === "number") {
       for (const key in game.scents) game.scents[key].windY = s.windY;
     }
+    if (typeof s.ant_count === "number") initialAntCount = Math.max(0, s.ant_count);
+    if (typeof s.sugar_count === "number") game.settings.sugar_count = Math.max(0, s.sugar_count);
+    if (typeof s.sugar_amount === "number") game.settings.sugar_amount = Math.max(50, s.sugar_amount);
   } catch {
     // ignore invalid stored settings
   }
