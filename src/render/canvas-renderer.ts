@@ -93,7 +93,7 @@ export function drawScents(
   }
 
   combinedScentBuffer.ctx.putImageData(combinedScentBuffer.imageData, 0, 0);
-  context.imageSmoothingEnabled = false;
+  context.imageSmoothingEnabled = true;
   context.drawImage(combinedScentBuffer.canvas, 0, 0, w * res, h * res);
 }
 
