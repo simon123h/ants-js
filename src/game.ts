@@ -20,6 +20,7 @@ export class AntGame {
     scent_view: boolean;
     substeps: number;
     scent_interval: number;
+    sugar_amount: number;
   };
   private scentTick: number;
   stats: {
@@ -52,6 +53,7 @@ export class AntGame {
       scent_view: true,
       substeps: 1,
       scent_interval: 4,
+      sugar_amount: 250,
     };
     this.scentTick = 0;
     this.stats = {

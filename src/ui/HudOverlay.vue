@@ -27,6 +27,13 @@ const windX = ref(game.scents.ant.windX);
 const windY = ref(game.scents.ant.windY);
 const antCount = ref(game.ants.length);
 const sugarCount = ref(game.objects.filter((o) => o instanceof Sugar && !o.deleted).length);
+const sugarAmount = ref(game.settings.sugar_amount);
+
+function stepSugarAmount(delta: number) {
+  const next = Math.max(50, sugarAmount.value + delta);
+  sugarAmount.value = next;
+  game.settings.sugar_amount = next;
+}
 
 function stepAnts(delta: number) {
   if (delta > 0) {
@@ -198,6 +205,15 @@ function stepWindY(delta: number) {
           <button class="stepper-btn" :disabled="sugarCount <= 0" @click="stepSugar(-1)">−</button>
           <span class="speed-label">{{ sugarCount }}</span>
           <button class="stepper-btn" @click="stepSugar(1)">+</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Sugar size</span>
+        <div class="speed-stepper">
+          <button class="stepper-btn" :disabled="sugarAmount <= 50" @click="stepSugarAmount(-50)">−50</button>
+          <span class="speed-label">{{ sugarAmount }}</span>
+          <button class="stepper-btn" @click="stepSugarAmount(50)">+50</button>
         </div>
       </div>
 

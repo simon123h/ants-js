@@ -12,7 +12,7 @@ export default class Sugar extends GameObject {
     this.y = y ?? 0;
     this.width = 35;
     this.height = 35;
-    this.max = 250;
+    this.max = game.settings.sugar_amount;
     this.amount = this.max;
     this.scentStrength = 10;
   }
