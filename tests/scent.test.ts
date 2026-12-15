@@ -32,4 +32,30 @@ describe("Scent", () => {
     // The value at the center should decrease due to decay and diffusion
     expect(scent.get(100, 100)).toBeLessThan(initialVal);
   });
+
+  it("should conserve total mass during pure diffusion (decayRate = 0)", () => {
+    const scent = new Scent(10, "red", 100, 200, 200, 10, 0);
+    scent.push(100, 100, 100);
+    const totalBefore = scent.data.reduce((a, b) => a + b, 0);
+
+    for (let i = 0; i < 5; i++) {
+      scent.step();
+    }
+
+    const totalAfter = scent.data.reduce((a, b) => a + b, 0);
+    expect(totalAfter).toBeCloseTo(totalBefore, 0);
+  });
+
+  it("should clamp diffusionRate for numerical stability", () => {
+    const scent = new Scent(10, "red", 100, 200, 200, 90, 0);
+    expect(scent.diffusionRate).toBe(0.25);
+
+    scent.push(100, 100, 100);
+    for (let i = 0; i < 10; i++) {
+      scent.step();
+    }
+    for (let i = 0; i < scent.data.length; i++) {
+      expect(scent.data[i]).toBeGreaterThanOrEqual(0);
+    }
+  });
 });

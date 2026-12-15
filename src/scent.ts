@@ -3,6 +3,9 @@ export default class Scent {
   resolution: number;
   color: string;
   max: number;
+  diffusivity: number;
+  diffusionRate: number;
+  decayRate: number;
   gridW: number;
   gridH: number;
   data: Float32Array;
@@ -14,10 +17,16 @@ export default class Scent {
     max: number,
     worldWidth: number = typeof window !== "undefined" ? window.innerWidth : 800,
     worldHeight: number = typeof window !== "undefined" ? window.innerHeight : 600,
+    diffusivity: number = 0.45,
+    decayRate: number = 0.013,
   ) {
     this.resolution = res; // resolution of the grid in px
     this.color = color; // color for visualization
     this.max = max; // max value for visualization
+    // Convert physical diffusivity (px²/step) to dimensionless stencil α = D / Δx² (<= 0.25 for stability)
+    this.diffusivity = Math.max(diffusivity, 0);
+    this.diffusionRate = Math.min(this.diffusivity / (res * res), 0.25);
+    this.decayRate = Math.min(Math.max(decayRate, 0), 1);
 
     // compute grid size and allocate flat buffers
     this.gridW = Math.ceil(worldWidth / this.resolution) + 1;
@@ -35,11 +44,28 @@ export default class Scent {
     return gx + gy * this.gridW;
   }
 
-  // obtain value of scent at a position (x, y)
+  // obtain bilinearly interpolated scent value at (x, y)
   get(x: number, y: number): number {
-    const idx = this.idxFromXY(x, y);
-    if (idx < 0) return 0;
-    return this.data[idx];
+    const w = this.gridW;
+    const h = this.gridH;
+    const fx = x / this.resolution - 0.5;
+    const fy = y / this.resolution - 0.5;
+    const x0 = Math.floor(fx);
+    const y0 = Math.floor(fy);
+    const tx = fx - x0;
+    const ty = fy - y0;
+
+    const x1 = x0 + 1;
+    const y1 = y0 + 1;
+
+    const c00 = x0 >= 0 && y0 >= 0 && x0 < w && y0 < h ? this.data[x0 + y0 * w] : 0;
+    const c10 = x1 >= 0 && y0 >= 0 && x1 < w && y0 < h ? this.data[x1 + y0 * w] : 0;
+    const c01 = x0 >= 0 && y1 >= 0 && x0 < w && y1 < h ? this.data[x0 + y1 * w] : 0;
+    const c11 = x1 >= 0 && y1 >= 0 && x1 < w && y1 < h ? this.data[x1 + y1 * w] : 0;
+
+    const top = c00 + (c10 - c00) * tx;
+    const bottom = c01 + (c11 - c01) * tx;
+    return top + (bottom - top) * ty;
   }
 
   // increase the value of the scent at a position (x, y)
@@ -63,37 +89,37 @@ export default class Scent {
     }
   }
 
-  // every step of game loop: diffuse and decay scent intensity
-  step(): void {
+  /**
+   * Advance the discretized 2D diffusion–decay PDE by `dt` steps:
+   *   ∂c/∂t = D ∇²c - λc
+   * using a 5-point stencil:
+   *   c_next = (c + α * (c_left + c_right + c_up + c_down - 4*c)) * (1 - λ)^dt
+   * where α = D * dt / Δx² (<= 0.25 for stability).
+   */
+  step(dt: number = 1): void {
     const w = this.gridW;
     const h = this.gridH;
     const data = this.data;
     const temp = this.temp;
-    const size = data.length;
+    const alpha = Math.min((this.diffusivity * dt) / (this.resolution * this.resolution), 0.25);
+    const decay = Math.pow(1 - this.decayRate, dt);
 
-    // zero temp
+    // Boundary cells decay without diffusing out of bounds
     temp.fill(0);
 
-    // diffuse to temp using 4-neighbor kernel approximation
     for (let y = 1; y < h - 1; y++) {
-      let rowIndex = y * w;
+      const rowIndex = y * w;
       for (let x = 1; x < w - 1; x++) {
         const idx = rowIndex + x;
-        temp[idx] += 0.002 * data[idx - 1]; // left
-        temp[idx] += 0.002 * data[idx + 1]; // right
-        temp[idx] += 0.002 * data[idx - w]; // up
-        temp[idx] += 0.002 * data[idx + w]; // down
+        const center = data[idx];
+        const laplacian = data[idx - 1] + data[idx + 1] + data[idx - w] + data[idx + w] - 4 * center;
+        temp[idx] = (center + alpha * laplacian) * decay;
       }
     }
 
-    // apply diffusion
-    for (let i = 0; i < size; i++) data[i] += temp[i];
-
-    // decay
-    for (let i = 0; i < size; i++) {
-      data[i] *= 0.987;
-      if (data[i] < 0.01) data[i] = 0;
-    }
+    // Zero-copy buffer swap
+    this.data = temp;
+    this.temp = data;
   }
 
   // visualize the scent -> moved to src/render/canvas-renderer.ts
