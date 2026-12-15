@@ -18,7 +18,9 @@ export class AntGame {
   settings: {
     scent_view: boolean;
     substeps: number;
+    scent_interval: number;
   };
+  private scentTick: number;
   stats: {
     score: number;
     rel_score: number;
@@ -47,7 +49,9 @@ export class AntGame {
     this.settings = {
       scent_view: true,
       substeps: 1,
+      scent_interval: 4,
     };
+    this.scentTick = 0;
     this.stats = {
       score: 0,
       rel_score: 0,
@@ -64,7 +68,12 @@ export class AntGame {
         const obj = this.objects[j];
         if (!obj.deleted) obj.step();
       }
-      for (const a in this.scents) this.scents[a].step();
+      this.scentTick++;
+      if (this.scentTick >= this.settings.scent_interval) {
+        const dt = this.scentTick;
+        this.scentTick = 0;
+        for (const a in this.scents) this.scents[a].step(dt);
+      }
     }
   }
 
