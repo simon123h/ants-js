@@ -46,6 +46,7 @@ let scentMs = 0;
 let simPct = 0;
 let drawPct = 0;
 let scentPct = 0;
+let showPerfDetails = false;
 
 // start the game and visualization loops
 function start_game() {
@@ -71,6 +72,15 @@ function start_game() {
   window.addEventListener("resize", resizeCanvases);
   // set initial sizes once
   resizeCanvases();
+
+  const statsbox = document.getElementById("stats");
+  if (statsbox) {
+    statsbox.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement)?.id === "fps-toggle") {
+        showPerfDetails = !showPerfDetails;
+      }
+    });
+  }
 
   // Use requestAnimationFrame for drawing at the browser's repaint frequency.
   const drawLoop = () => {
@@ -125,11 +135,14 @@ function renderStats() {
   const time = (now - game.stats.start_time) / 1000;
   const rate = (game.stats.rel_score / time).toFixed(1);
   const score = game.stats.score.toFixed(0);
+  const details = showPerfDetails
+    ? `<br>Sim: ${simPct}% | Draw: ${drawPct}% | Scent: ${scentPct}%`
+    : "";
   statsbox.innerHTML =
     `Total sugar: ${score}<br>` +
     `Sugar/sec: ${rate}<br>` +
-    `FPS: ${currentFps}<br>` +
-    `Sim: ${simPct}% | Draw: ${drawPct}% | Scent: ${scentPct}%`;
+    `<span id="fps-toggle" style="cursor:pointer" title="Click to toggle details">FPS: ${currentFps}</span>` +
+    details;
 }
 
 // draw the scent overlay
