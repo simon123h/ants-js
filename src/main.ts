@@ -70,6 +70,7 @@ function resetSimulationState() {
   game.stats.score = 0;
   game.stats.rel_score = 0;
   game.stats.start_time = performance.now();
+  simTicks = 0;
   hudState.score = "0";
   hudState.rate = "0.0";
 }
@@ -210,6 +211,7 @@ function start_game() {
       for (let i = 0; i < steps; i++) {
         game.step();
       }
+      simTicks += steps;
     }
     const t0 = performance.now();
     redraw();
@@ -256,6 +258,7 @@ const hudState = reactive({
   speed: 1,
 });
 let stepAccumulator = 0;
+let simTicks = 0;
 
 function renderStats() {
   frameCount++;
@@ -266,9 +269,9 @@ function renderStats() {
     hudState.simPct = Math.round((simMs / 16.67) * 100);
     hudState.drawPct = Math.round((drawMs / 16.67) * 100);
     hudState.scentPct = Math.round((scentMs / 16.67) * 100);
-    if (game.stats.start_time) {
-      const time = (now - game.stats.start_time) / 1000;
-      hudState.rate = (game.stats.rel_score / time).toFixed(1);
+    if (simTicks > 0) {
+      const simSeconds = simTicks / 60;
+      hudState.rate = (game.stats.score / simSeconds).toFixed(1);
       hudState.score = game.stats.score.toFixed(0);
     }
     frameCount = 0;
