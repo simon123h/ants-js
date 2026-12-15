@@ -13,6 +13,7 @@ const props = defineProps<{
     paused: boolean;
     speed: number;
   };
+  onNewGame?: () => void;
 }>();
 
 const SPEED_LEVELS = [0.1, 0.25, 0.5, 1, 2, 5, 10];
@@ -118,6 +119,7 @@ function updateWindY(val: number) {
           @input="updateWindY(Number(($event.target as HTMLInputElement).value))"
         />
       </label>
+      <button class="toggle-btn" @click="onNewGame?.()">↻ New Game</button>
     </div>
   </div>
 </template>

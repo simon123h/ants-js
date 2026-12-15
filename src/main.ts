@@ -12,18 +12,30 @@ import { drawObject, drawScents } from "./render/canvas-renderer";
 // var game = null;
 (window as any).game = game;
 
-window.onload = function () {
-  // generate a new game
-  // game = new AntGame();
-  start_game();
-  // generate objects in the game
+function initWorld() {
+  game.objects = [];
+  game.objMap.rebuild(game.objects);
+  for (const key in game.scents) {
+    game.scents[key].data.fill(0);
+    game.scents[key].temp.fill(0);
+  }
+  game.stats.score = 0;
+  game.stats.rel_score = 0;
+  game.stats.start_time = performance.now();
+  hudState.score = "0";
+  hudState.rate = "0.0";
+
   for (let i = 0; i < 2; i++) game.add_object(new Obstacle(game.width * Math.random(), game.height * Math.random()));
   for (let i = 0; i < 1; i++) game.add_object(new Slowzone(game.width * Math.random(), game.height * Math.random()));
-  // for (let i = 0; i < 0; i++) game.add_object(new Portal());
   for (let i = 0; i < 3; i++) game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
   const nest = new Nest(game.width * Math.random(), game.height * Math.random());
   game.add_object(nest, true);
   for (let i = 0; i < 80; i++) game.add_object(new Ant(nest.x, nest.y, 24));
+}
+
+window.onload = function () {
+  start_game();
+  initWorld();
 
   // boundaries of the map
   // game.add_object(new Obstacle(-25, window.innerHeight/2-25, 50, window.innerHeight+50));
@@ -73,6 +85,7 @@ function start_game() {
   if (statsbox) {
     createApp(HudOverlay, {
       state: hudState,
+      onNewGame: initWorld,
     }).mount(statsbox);
   }
 
