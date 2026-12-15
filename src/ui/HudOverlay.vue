@@ -24,33 +24,56 @@ const scentView = ref(game.settings.scent_view);
 const windX = ref(game.scents.ant.windX);
 const windY = ref(game.scents.ant.windY);
 
+function saveSettings() {
+  localStorage.setItem(
+    "ants-js:settings",
+    JSON.stringify({
+      scent_view: scentView.value,
+      speed: props.state.speed,
+      paused: props.state.paused,
+      windX: windX.value,
+      windY: windY.value,
+    }),
+  );
+}
+
 function toggleScentView() {
   scentView.value = !scentView.value;
   game.settings.scent_view = scentView.value;
+  saveSettings();
 }
 
 function togglePause() {
   props.state.paused = !props.state.paused;
+  saveSettings();
 }
 
 function slower() {
   const idx = SPEED_LEVELS.indexOf(props.state.speed);
-  if (idx > 0) props.state.speed = SPEED_LEVELS[idx - 1];
+  if (idx > 0) {
+    props.state.speed = SPEED_LEVELS[idx - 1];
+    saveSettings();
+  }
 }
 
 function faster() {
   const idx = SPEED_LEVELS.indexOf(props.state.speed);
-  if (idx !== -1 && idx < SPEED_LEVELS.length - 1) props.state.speed = SPEED_LEVELS[idx + 1];
+  if (idx !== -1 && idx < SPEED_LEVELS.length - 1) {
+    props.state.speed = SPEED_LEVELS[idx + 1];
+    saveSettings();
+  }
 }
 
 function updateWindX(val: number) {
   windX.value = val;
   for (const key in game.scents) game.scents[key].windX = val;
+  saveSettings();
 }
 
 function updateWindY(val: number) {
   windY.value = val;
   for (const key in game.scents) game.scents[key].windY = val;
+  saveSettings();
 }
 </script>
 

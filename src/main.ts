@@ -12,7 +12,54 @@ import { drawObject, drawScents } from "./render/canvas-renderer";
 // var game = null;
 (window as any).game = game;
 
-function initWorld() {
+const STORAGE_WORLD_KEY = "ants-js:world";
+const STORAGE_SETTINGS_KEY = "ants-js:settings";
+
+interface SavedObject {
+  type: "obstacle" | "slowzone" | "sugar" | "nest";
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+function saveWorldLayout() {
+  const layout: SavedObject[] = [];
+  for (const obj of game.objects) {
+    if (obj instanceof Obstacle) layout.push({ type: "obstacle", x: obj.x, y: obj.y, width: obj.width, height: obj.height });
+    else if (obj instanceof Slowzone) layout.push({ type: "slowzone", x: obj.x, y: obj.y, width: obj.width, height: obj.height });
+    else if (obj instanceof Sugar) layout.push({ type: "sugar", x: obj.x, y: obj.y, width: obj.width, height: obj.height });
+    else if (obj instanceof Nest) layout.push({ type: "nest", x: obj.x, y: obj.y, width: obj.width, height: obj.height });
+  }
+  localStorage.setItem(STORAGE_WORLD_KEY, JSON.stringify(layout));
+}
+
+function loadWorldLayout(): boolean {
+  const raw = localStorage.getItem(STORAGE_WORLD_KEY);
+  if (!raw) return false;
+  try {
+    const layout = JSON.parse(raw) as SavedObject[];
+    if (!Array.isArray(layout) || layout.length === 0) return false;
+    resetSimulationState();
+    let nest: Nest | null = null;
+    for (const item of layout) {
+      if (item.type === "obstacle") game.add_object(new Obstacle(item.x, item.y, item.width, item.height));
+      else if (item.type === "slowzone") game.add_object(new Slowzone(item.x, item.y, item.width, item.height));
+      else if (item.type === "sugar") game.add_object(new Sugar(item.x, item.y));
+      else if (item.type === "nest") {
+        nest = new Nest(item.x, item.y);
+        game.add_object(nest);
+      }
+    }
+    if (!nest) return false;
+    for (let i = 0; i < 80; i++) game.add_object(new Ant(nest.x, nest.y, 24));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function resetSimulationState() {
   game.objects = [];
   game.objMap.rebuild(game.objects);
   for (const key in game.scents) {
@@ -24,18 +71,44 @@ function initWorld() {
   game.stats.start_time = performance.now();
   hudState.score = "0";
   hudState.rate = "0.0";
+}
 
+function initWorld() {
+  resetSimulationState();
   for (let i = 0; i < 2; i++) game.add_object(new Obstacle(game.width * Math.random(), game.height * Math.random()));
   for (let i = 0; i < 1; i++) game.add_object(new Slowzone(game.width * Math.random(), game.height * Math.random()));
   for (let i = 0; i < 3; i++) game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
   const nest = new Nest(game.width * Math.random(), game.height * Math.random());
   game.add_object(nest, true);
   for (let i = 0; i < 80; i++) game.add_object(new Ant(nest.x, nest.y, 24));
+  saveWorldLayout();
+}
+
+function loadSettings() {
+  const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+  if (!raw) return;
+  try {
+    const s = JSON.parse(raw);
+    if (typeof s.scent_view === "boolean") game.settings.scent_view = s.scent_view;
+    if (typeof s.speed === "number") hudState.speed = s.speed;
+    if (typeof s.paused === "boolean") hudState.paused = s.paused;
+    if (typeof s.windX === "number") {
+      for (const key in game.scents) game.scents[key].windX = s.windX;
+    }
+    if (typeof s.windY === "number") {
+      for (const key in game.scents) game.scents[key].windY = s.windY;
+    }
+  } catch {
+    // ignore invalid stored settings
+  }
 }
 
 window.onload = function () {
+  loadSettings();
   start_game();
-  initWorld();
+  if (!loadWorldLayout()) {
+    initWorld();
+  }
 
   // boundaries of the map
   // game.add_object(new Obstacle(-25, window.innerHeight/2-25, 50, window.innerHeight+50));
