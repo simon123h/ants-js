@@ -109,8 +109,8 @@ function stepWindY(delta: number) {
 
     <div v-if="showControls" class="controls">
       <div class="action-row">
-        <button class="speed-btn" @click="togglePause">{{ state.paused ? "▶ Play" : "⏸ Pause" }}</button>
         <button class="speed-btn" @click="onNewGame?.()">↻ New</button>
+        <button class="speed-btn" @click="togglePause">{{ state.paused ? "▶ Play" : "⏸ Pause" }}</button>
       </div>
 
       <div class="control-row">
