@@ -3,19 +3,16 @@ import { ref } from "vue";
 import { game } from "../game";
 
 const props = defineProps<{
-  score: string;
-  rate: string;
-  fps: number;
-  simPct: number;
-  drawPct: number;
-  scentPct: number;
-  paused: boolean;
-  speed: number;
-}>();
-
-const emit = defineEmits<{
-  togglePause: [];
-  setSpeed: [speed: number];
+  state: {
+    score: string;
+    rate: string;
+    fps: number;
+    simPct: number;
+    drawPct: number;
+    scentPct: number;
+    paused: boolean;
+    speed: number;
+  };
 }>();
 
 const SPEED_LEVELS = [0.1, 0.25, 0.5, 1, 2, 5, 10];
@@ -32,17 +29,17 @@ function toggleScentView() {
 }
 
 function togglePause() {
-  emit("togglePause");
+  props.state.paused = !props.state.paused;
 }
 
 function slower() {
-  const idx = SPEED_LEVELS.indexOf(props.speed);
-  if (idx > 0) emit("setSpeed", SPEED_LEVELS[idx - 1]);
+  const idx = SPEED_LEVELS.indexOf(props.state.speed);
+  if (idx > 0) props.state.speed = SPEED_LEVELS[idx - 1];
 }
 
 function faster() {
-  const idx = SPEED_LEVELS.indexOf(props.speed);
-  if (idx !== -1 && idx < SPEED_LEVELS.length - 1) emit("setSpeed", SPEED_LEVELS[idx + 1]);
+  const idx = SPEED_LEVELS.indexOf(props.state.speed);
+  if (idx !== -1 && idx < SPEED_LEVELS.length - 1) props.state.speed = SPEED_LEVELS[idx + 1];
 }
 
 function updateWindX(val: number) {
@@ -60,18 +57,18 @@ function updateWindY(val: number) {
   <div class="hud">
     <div class="hud-row">
       <span class="label">Sugar</span>
-      <span class="value">{{ score }}</span>
+      <span class="value">{{ state.score }}</span>
     </div>
     <div class="hud-row">
       <span class="label">Rate</span>
-      <span class="value">{{ rate }}/s</span>
+      <span class="value">{{ state.rate }}/s</span>
     </div>
     <div class="hud-row clickable" title="Click to toggle frame budget" @click="showPerf = !showPerf">
       <span class="label">FPS</span>
-      <span class="value">{{ fps }}</span>
+      <span class="value">{{ state.fps }}</span>
     </div>
     <div v-if="showPerf" class="perf-row">
-      Sim {{ simPct }}% · Draw {{ drawPct }}% · Scent {{ scentPct }}%
+      Sim {{ state.simPct }}% · Draw {{ state.drawPct }}% · Scent {{ state.scentPct }}%
     </div>
 
     <div class="divider" />
@@ -86,12 +83,12 @@ function updateWindY(val: number) {
         <input type="checkbox" :checked="scentView" @change="toggleScentView" />
       </label>
       <div class="speed-controls">
-        <button class="speed-btn" @click="togglePause">{{ paused ? "▶ Play" : "⏸ Pause" }}</button>
-        <button class="speed-btn" :disabled="speed <= SPEED_LEVELS[0]" @click="slower">−</button>
-        <span class="speed-label">{{ speed }}×</span>
+        <button class="speed-btn" @click="togglePause">{{ state.paused ? "▶ Play" : "⏸ Pause" }}</button>
+        <button class="speed-btn" :disabled="state.speed <= SPEED_LEVELS[0]" @click="slower">−</button>
+        <span class="speed-label">{{ state.speed }}×</span>
         <button
           class="speed-btn"
-          :disabled="speed >= SPEED_LEVELS[SPEED_LEVELS.length - 1]"
+          :disabled="state.speed >= SPEED_LEVELS[SPEED_LEVELS.length - 1]"
           @click="faster"
         >
           +

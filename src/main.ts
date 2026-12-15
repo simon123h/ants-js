@@ -72,13 +72,7 @@ function start_game() {
   const statsbox = document.getElementById("stats");
   if (statsbox) {
     createApp(HudOverlay, {
-      ...hudState,
-      onTogglePause: () => {
-        hudState.paused = !hudState.paused;
-      },
-      onSetSpeed: (speed: number) => {
-        hudState.speed = speed;
-      },
+      state: hudState,
     }).mount(statsbox);
   }
 
