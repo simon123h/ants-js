@@ -23,6 +23,9 @@ export function drawObject(context: CanvasRenderingContext2D, obj: GameObject): 
   const w = obj.width || image.width;
   const h = obj.height || image.height;
   context.save();
+  if (obj instanceof Ant && obj.deadTimer > 0) {
+    context.globalAlpha = 0.35;
+  }
   context.translate(obj.x, obj.y);
   context.rotate(obj.direction);
   context.drawImage(image, -w / 2, -h / 2, w, h);

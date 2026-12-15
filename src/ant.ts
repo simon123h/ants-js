@@ -13,6 +13,7 @@ export default class Ant extends GameObject {
   probeLength: number;
   collision_timeout: number;
   scentStrength: number;
+  deadTimer: number;
   stats: {
     score: number;
     days_wo_nest: number;
@@ -36,11 +37,17 @@ export default class Ant extends GameObject {
     this.height = 15;
     this.collision_timeout = 0;
     this.scentStrength = 0;
+    this.deadTimer = 0;
     this.stats = { score: 0, days_wo_nest: 0 };
   }
 
   // make a step forward
   step(): void {
+    if (this.deadTimer > 0) {
+      this.deadTimer--;
+      if (this.deadTimer === 0) respawnEvolvedAnt(this);
+      return;
+    }
     this.direction += (Math.random() - 0.5) * 0.4;
     this.x += this.speed * Math.cos(this.direction);
     this.y += this.speed * Math.sin(this.direction);
@@ -75,10 +82,10 @@ export default class Ant extends GameObject {
       this.stats.days_wo_nest = 0;
     }
 
-    // retire and respawn unproductive ants individually
+    // retire unproductive ants individually (lie dead for 10s before respawning)
     this.stats.hunger = (this.stats.hunger ?? 0) + 1;
     if (this.stats.hunger > 5000) {
-      respawnEvolvedAnt(this);
+      this.deadTimer = 600;
     }
   }
 
