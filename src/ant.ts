@@ -72,7 +72,6 @@ export default class Ant extends GameObject {
       this.idle = true;
       this.cargo = null;
       this.stats.days_wo_nest = 0;
-      console.log("dropped sugar");
     }
 
     // retire and respawn unproductive ants individually
@@ -164,9 +163,8 @@ export default class Ant extends GameObject {
     game.stats.rel_score += 1 / game.settings.substeps;
   }
 
-  // reset the ant and put it in the nest, equvalent to killing it and generating a new ant
+  // reset the ant and put it in the nest, equivalent to killing it and generating a new ant
   respawn(): void {
-    console.log("respawn");
     const nest = game.get_nest();
     if (!nest) return; // Add check
     this.cargo = null;

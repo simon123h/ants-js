@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { game } from "../src/game";
 import Ant from "../src/ant";
 import Nest from "../src/objects/nest";
-import { evolveAnts } from "../src/evolution";
+import { respawnEvolvedAnt } from "../src/evolution";
 
 describe("Evolution", () => {
   beforeEach(() => {
@@ -10,31 +10,32 @@ describe("Evolution", () => {
     game.objMap.rebuild(game.objects);
   });
 
-  it("should handle empty colony without throwing", () => {
-    expect(() => evolveAnts(1)).not.toThrow();
+  it("should handle missing nest without throwing", () => {
+    const ant = new Ant(100, 100, 24);
+    expect(() => respawnEvolvedAnt(ant)).not.toThrow();
   });
 
-  it("should replace low-score ant with offspring of top-score ant", () => {
+  it("should respawn ant at nest with mutated parameters from colony", () => {
     const nest = new Nest(100, 100);
     game.add_object(nest);
 
-    const lowAnt = new Ant(100, 100, 10);
+    const lowAnt = new Ant(200, 200, 10);
     lowAnt.stats.score = 0;
+    lowAnt.stats.hunger = 6000;
 
-    const highAnt = new Ant(100, 100, 40);
+    const highAnt = new Ant(150, 150, 40);
     highAnt.stats.score = 10;
 
     game.add_object(lowAnt);
     game.add_object(highAnt);
 
-    evolveAnts(1);
-    game.step(); // compact deleted lowAnt
+    respawnEvolvedAnt(lowAnt);
 
-    expect(lowAnt.deleted).toBe(true);
-    expect(game.ants.length).toBe(2);
-    // All surviving/new ants should have scores reset after evolution
-    for (const ant of game.ants) {
-      expect(ant.stats.score).toBe(0);
-    }
+    expect(lowAnt.x).toBe(nest.x);
+    expect(lowAnt.y).toBe(nest.y);
+    expect(lowAnt.stats.score).toBe(0);
+    expect(lowAnt.stats.hunger).toBe(0);
+    expect(lowAnt.probeLength).toBeGreaterThanOrEqual(4);
+    expect(lowAnt.default_speed).toBeGreaterThanOrEqual(0.5);
   });
 });
