@@ -14,6 +14,7 @@ export default class Ant extends GameObject {
   collision_timeout: number;
   scentStrength: number;
   dead: boolean;
+  maxHunger: number;
   carriedBy: Ant | null;
   carryingCorpse: Ant | null;
   stats: {
@@ -40,6 +41,7 @@ export default class Ant extends GameObject {
     this.collision_timeout = 0;
     this.scentStrength = 0;
     this.dead = false;
+    this.maxHunger = 4000 + Math.random() * 2000;
     this.carriedBy = null;
     this.carryingCorpse = null;
     this.stats = { score: 0, days_wo_nest: 0 };
@@ -93,7 +95,7 @@ export default class Ant extends GameObject {
 
     // retire unproductive ants individually (lie dead until carried back to nest)
     this.stats.hunger = (this.stats.hunger ?? 0) + 1;
-    if (this.stats.hunger > 5000) {
+    if (this.stats.hunger > this.maxHunger) {
       this.dead = true;
       this.isAgent = false;
       game.objMap.rebuild(game.objects);
@@ -205,6 +207,7 @@ export default class Ant extends GameObject {
     const nest = game.get_nest();
     if (!nest) return; // Add check
     this.dead = false;
+    this.maxHunger = 4000 + Math.random() * 2000;
     this.carriedBy = null;
     this.carryingCorpse = null;
     this.isAgent = true;
