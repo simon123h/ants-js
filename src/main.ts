@@ -86,7 +86,16 @@ function redraw() {
   // canvas dimensions are managed on resize; just clear using current size
   context.clearRect(0, 0, canvas.width || window.innerWidth, canvas.height || window.innerHeight);
   for (const obj of game.objects) drawObject(context, obj);
-  game.show_stats();
+  renderStats();
+}
+
+function renderStats() {
+  const statsbox = document.getElementById("stats");
+  if (!statsbox || !game.stats.start_time) return;
+  const time = (performance.now() - game.stats.start_time) / 1000;
+  const rate = (game.stats.rel_score / time).toFixed(1);
+  const score = game.stats.score.toFixed(0);
+  statsbox.innerHTML = `Total sugar: ${score}<br>Sugar/sec: ${rate}`;
 }
 
 // draw the scent overlay

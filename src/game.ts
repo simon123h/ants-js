@@ -113,15 +113,6 @@ export class AntGame {
   get ants(): Ant[] {
     return this.objects.filter((o) => o.constructor.name === "Ant") as Ant[];
   }
-
-  show_stats(): void {
-    const statsbox = document.getElementById("stats");
-    if (!statsbox || !this.stats.start_time) return;
-    const time = (performance.now() - this.stats.start_time) / 1000;
-    const rate = (this.stats.rel_score / time).toFixed(1);
-    const score = this.stats.score.toFixed(0);
-    statsbox.innerHTML = `Total sugar: ${score}<br>Sugar/sec: ${rate}`;
-  }
 }
 
 export const game = new AntGame();
