@@ -81,4 +81,24 @@ describe("AntGame", () => {
       for (let i = 0; i < 50; i++) game.step();
     }).not.toThrow();
   });
+
+  it("should die out when there is no sugar and no stored food at the nest", () => {
+    game.objects = [];
+    game.ants.length = 0;
+    game.objMap.rebuild(game.objects);
+    game.settings.sugar_count = 0;
+
+    const nest = new Nest(100, 100);
+    game.add_object(nest);
+    for (let i = 0; i < 5; i++) {
+      game.add_object(new Ant(nest.x, nest.y, 24));
+    }
+
+    for (let i = 0; i < 6005; i++) {
+      game.step();
+    }
+
+    expect(nest.food).toBe(0);
+    expect(game.ants.every((ant) => ant.dead)).toBe(true);
+  });
 });
