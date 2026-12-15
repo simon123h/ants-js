@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { game } from "../game";
+import Ant from "../ant";
+import Sugar from "../objects/sugar";
 
 const props = defineProps<{
   state: {
@@ -23,6 +25,40 @@ const showControls = ref(false);
 const scentView = ref(game.settings.scent_view);
 const windX = ref(game.scents.ant.windX);
 const windY = ref(game.scents.ant.windY);
+const antCount = ref(game.ants.length);
+const sugarCount = ref(game.objects.filter((o) => o instanceof Sugar && !o.deleted).length);
+
+function stepAnts(delta: number) {
+  if (delta > 0) {
+    const nest = game.get_nest();
+    const x = nest ? nest.x : game.width * Math.random();
+    const y = nest ? nest.y : game.height * Math.random();
+    for (let i = 0; i < delta; i++) {
+      game.add_object(new Ant(x, y, 24));
+    }
+  } else {
+    const toRemove = Math.min(-delta, game.ants.length);
+    for (let i = 0; i < toRemove; i++) {
+      game.remove_object(game.ants[i]);
+    }
+  }
+  antCount.value = Math.max(0, antCount.value + delta);
+}
+
+function stepSugar(delta: number) {
+  if (delta > 0) {
+    for (let i = 0; i < delta; i++) {
+      game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
+    }
+    sugarCount.value += delta;
+  } else {
+    const sugars = game.objects.filter((o) => o instanceof Sugar && !o.deleted);
+    if (sugars.length > 0) {
+      game.remove_object(sugars[sugars.length - 1]);
+      sugarCount.value = Math.max(0, sugars.length - 1);
+    }
+  }
+}
 
 function saveSettings() {
   localStorage.setItem(
@@ -144,6 +180,24 @@ function stepWindY(delta: number) {
             <span class="speed-label">{{ windY.toFixed(2) }}</span>
             <button class="stepper-btn" :disabled="windY >= WIND_MAX" @click="stepWindY(WIND_STEP)">+</button>
           </div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Ants</span>
+        <div class="speed-stepper">
+          <button class="stepper-btn" :disabled="antCount <= 0" @click="stepAnts(-50)">−50</button>
+          <span class="speed-label">{{ antCount }}</span>
+          <button class="stepper-btn" @click="stepAnts(50)">+50</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Sugar</span>
+        <div class="speed-stepper">
+          <button class="stepper-btn" :disabled="sugarCount <= 0" @click="stepSugar(-1)">−</button>
+          <span class="speed-label">{{ sugarCount }}</span>
+          <button class="stepper-btn" @click="stepSugar(1)">+</button>
         </div>
       </div>
 
