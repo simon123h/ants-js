@@ -76,6 +76,10 @@ function start_game() {
   }
 }
 
+let frameCount = 0;
+let lastFpsTime = performance.now();
+let currentFps = 0;
+
 // draw all objects in the game
 function redraw() {
   const canvas = document.getElementById("frame") as HTMLCanvasElement;
@@ -90,12 +94,21 @@ function redraw() {
 }
 
 function renderStats() {
+  frameCount++;
+  const now = performance.now();
+  const elapsed = now - lastFpsTime;
+  if (elapsed >= 500) {
+    currentFps = Math.round((frameCount * 1000) / elapsed);
+    frameCount = 0;
+    lastFpsTime = now;
+  }
+
   const statsbox = document.getElementById("stats");
   if (!statsbox || !game.stats.start_time) return;
-  const time = (performance.now() - game.stats.start_time) / 1000;
+  const time = (now - game.stats.start_time) / 1000;
   const rate = (game.stats.rel_score / time).toFixed(1);
   const score = game.stats.score.toFixed(0);
-  statsbox.innerHTML = `Total sugar: ${score}<br>Sugar/sec: ${rate}`;
+  statsbox.innerHTML = `Total sugar: ${score}<br>Sugar/sec: ${rate}<br>FPS: ${currentFps}`;
 }
 
 // draw the scent overlay
