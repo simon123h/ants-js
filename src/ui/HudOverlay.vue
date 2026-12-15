@@ -14,6 +14,7 @@ const props = defineProps<{
     scentPct: number;
     paused: boolean;
     speed: number;
+    aliveAnts: number;
   };
   onNewGame?: () => void;
 }>();
@@ -135,6 +136,10 @@ function stepWindY(delta: number) {
     <div class="hud-row">
       <span class="label">Rate</span>
       <span class="value">{{ state.rate }}/s</span>
+    </div>
+    <div class="hud-row">
+      <span class="label">Ants</span>
+      <span class="value">{{ state.aliveAnts }}</span>
     </div>
     <div class="hud-row clickable" title="Click to toggle frame budget" @click="showPerf = !showPerf">
       <span class="label">FPS</span>

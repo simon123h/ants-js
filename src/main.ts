@@ -256,6 +256,7 @@ const hudState = reactive({
   scentPct: 0,
   paused: false,
   speed: 1,
+  aliveAnts: 0,
 });
 let stepAccumulator = 0;
 let simTicks = 0;
@@ -274,6 +275,9 @@ function renderStats() {
       hudState.rate = (game.stats.score / simSeconds).toFixed(1);
       hudState.score = game.stats.score.toFixed(0);
     }
+    let alive = 0;
+    for (const a of game.ants) if (!a.dead) alive++;
+    hudState.aliveAnts = alive;
     frameCount = 0;
     lastFpsTime = now;
   }
