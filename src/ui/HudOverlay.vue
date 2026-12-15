@@ -127,7 +127,7 @@ function stepWindY(delta: number) {
 </script>
 
 <template>
-  <div class="hud">
+  <div class="hud" :class="{ 'hud-collapsed': !showControls }">
     <div class="hud-row">
       <span class="label">Sugar</span>
       <span class="value">{{ state.score }}</span>
@@ -242,6 +242,11 @@ function stepWindY(delta: number) {
   font-size: 13px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.hud-collapsed:not(:hover) {
+  opacity: 0.4;
 }
 
 .hud-row {
