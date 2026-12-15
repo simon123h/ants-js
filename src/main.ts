@@ -159,6 +159,14 @@ window.onload = function () {
       game.scents.ant.push(e.pageX, e.pageY, 100);
     };
   }
+
+  const statsbox = document.getElementById("stats");
+  if (statsbox) {
+    createApp(HudOverlay, {
+      state: hudState,
+      onNewGame: initWorld,
+    }).mount(statsbox);
+  }
 };
 
 let simMs = 0;
@@ -187,14 +195,6 @@ function start_game() {
   window.addEventListener("resize", resizeCanvases);
   // set initial sizes once
   resizeCanvases();
-
-  const statsbox = document.getElementById("stats");
-  if (statsbox) {
-    createApp(HudOverlay, {
-      state: hudState,
-      onNewGame: initWorld,
-    }).mount(statsbox);
-  }
 
   // Use requestAnimationFrame for simulation + drawing at the browser's repaint frequency.
   const drawLoop = () => {
