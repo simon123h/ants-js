@@ -1,5 +1,6 @@
 import GameObject from "../gameobject";
 import { game } from "../game";
+import { respawnEvolvedAnt } from "../evolution";
 
 export default class Nest extends GameObject {
   scentStrength: number;
@@ -16,6 +17,14 @@ export default class Nest extends GameObject {
   detect(ant: any): void {
     if (ant.collision_timeout <= 0) {
       if (ant.cargo == "sugar") ant.deploy_sugar();
+      else if (ant.cargo == "corpse" && ant.carryingCorpse) {
+        const corpse = ant.carryingCorpse;
+        ant.carryingCorpse = null;
+        ant.cargo = null;
+        ant.idle = true;
+        ant.direction += Math.PI;
+        respawnEvolvedAnt(corpse);
+      }
       ant.collision_timeout = 10;
     }
   }

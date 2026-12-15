@@ -23,7 +23,7 @@ export function drawObject(context: CanvasRenderingContext2D, obj: GameObject): 
   const w = obj.width || image.width;
   const h = obj.height || image.height;
   context.save();
-  if (obj instanceof Ant && obj.deadTimer > 0) {
+  if (obj instanceof Ant && obj.dead) {
     context.globalAlpha = 0.35;
   }
   context.translate(obj.x, obj.y);

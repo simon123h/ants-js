@@ -13,7 +13,9 @@ export default class Ant extends GameObject {
   probeLength: number;
   collision_timeout: number;
   scentStrength: number;
-  deadTimer: number;
+  dead: boolean;
+  carriedBy: Ant | null;
+  carryingCorpse: Ant | null;
   stats: {
     score: number;
     days_wo_nest: number;
@@ -37,15 +39,22 @@ export default class Ant extends GameObject {
     this.height = 15;
     this.collision_timeout = 0;
     this.scentStrength = 0;
-    this.deadTimer = 0;
+    this.dead = false;
+    this.carriedBy = null;
+    this.carryingCorpse = null;
     this.stats = { score: 0, days_wo_nest: 0 };
   }
 
   // make a step forward
   step(): void {
-    if (this.deadTimer > 0) {
-      this.deadTimer--;
-      if (this.deadTimer === 0) respawnEvolvedAnt(this);
+    if (this.dead) {
+      if (this.carriedBy) {
+        this.x = this.carriedBy.x;
+        this.y = this.carriedBy.y;
+      } else {
+        // Faint sugar-like scent so undertaker ants can find corpses
+        game.scents.sugar.push(this.x, this.y, 0.25);
+      }
       return;
     }
     this.direction += (Math.random() - 0.5) * 0.4;
@@ -82,10 +91,12 @@ export default class Ant extends GameObject {
       this.stats.days_wo_nest = 0;
     }
 
-    // retire unproductive ants individually (lie dead for 20s before respawning)
+    // retire unproductive ants individually (lie dead until carried back to nest)
     this.stats.hunger = (this.stats.hunger ?? 0) + 1;
     if (this.stats.hunger > 5000) {
-      this.deadTimer = 1200;
+      this.dead = true;
+      this.isAgent = false;
+      game.objMap.rebuild(game.objects);
     }
   }
 
@@ -148,6 +159,24 @@ export default class Ant extends GameObject {
     for (const obj of game.objMap.get(rightX, rightY)) obj.rightProbeDetect(this);
   }
 
+  // allow idle ants to pick up dead ants (necrophoresis)
+  detect(ant: any): void {
+    if (this.dead && !this.carriedBy && ant.idle) {
+      ant.take_corpse(this);
+    }
+  }
+
+  // carry a dead nestmate back to the nest
+  take_corpse(corpse: Ant): void {
+    this.direction += Math.PI;
+    this.idle = false;
+    this.cargo = "corpse";
+    this.carryingCorpse = corpse;
+    corpse.carriedBy = this;
+    corpse.isAgent = true;
+    game.objMap.rebuild(game.objects);
+  }
+
   // carry some sugar
   take_sugar(sugar: Sugar): void {
     this.direction += Math.PI;
@@ -175,6 +204,10 @@ export default class Ant extends GameObject {
   respawn(): void {
     const nest = game.get_nest();
     if (!nest) return; // Add check
+    this.dead = false;
+    this.carriedBy = null;
+    this.carryingCorpse = null;
+    this.isAgent = true;
     this.cargo = null;
     this.idle = true;
     this.x = nest.x;
