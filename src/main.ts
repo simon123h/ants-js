@@ -71,7 +71,15 @@ function start_game() {
 
   const statsbox = document.getElementById("stats");
   if (statsbox) {
-    createApp(HudOverlay, hudState).mount(statsbox);
+    createApp(HudOverlay, {
+      ...hudState,
+      onTogglePause: () => {
+        hudState.paused = !hudState.paused;
+      },
+      onSetSpeed: (speed: number) => {
+        hudState.speed = speed;
+      },
+    }).mount(statsbox);
   }
 
   // Use requestAnimationFrame for simulation + drawing at the browser's repaint frequency.

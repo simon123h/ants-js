@@ -13,6 +13,11 @@ const props = defineProps<{
   speed: number;
 }>();
 
+const emit = defineEmits<{
+  togglePause: [];
+  setSpeed: [speed: number];
+}>();
+
 const SPEED_LEVELS = [0.1, 0.25, 0.5, 1, 2, 5, 10];
 
 const showPerf = ref(false);
@@ -27,17 +32,17 @@ function toggleScentView() {
 }
 
 function togglePause() {
-  (props as any).paused = !props.paused;
+  emit("togglePause");
 }
 
 function slower() {
   const idx = SPEED_LEVELS.indexOf(props.speed);
-  if (idx > 0) (props as any).speed = SPEED_LEVELS[idx - 1];
+  if (idx > 0) emit("setSpeed", SPEED_LEVELS[idx - 1]);
 }
 
 function faster() {
   const idx = SPEED_LEVELS.indexOf(props.speed);
-  if (idx !== -1 && idx < SPEED_LEVELS.length - 1) (props as any).speed = SPEED_LEVELS[idx + 1];
+  if (idx !== -1 && idx < SPEED_LEVELS.length - 1) emit("setSpeed", SPEED_LEVELS[idx + 1]);
 }
 
 function updateWindX(val: number) {
