@@ -273,8 +273,9 @@ function renderStats() {
     if (simTicks > 0) {
       const simSeconds = simTicks / 60;
       hudState.rate = (game.stats.score / simSeconds).toFixed(1);
-      hudState.score = game.stats.score.toFixed(0);
     }
+    const nest = game.get_nest() as Nest | undefined;
+    hudState.score = String(nest ? nest.food : 0);
     let alive = 0;
     for (const a of game.ants) if (!a.dead) alive++;
     hudState.aliveAnts = alive;
