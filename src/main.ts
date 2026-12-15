@@ -50,12 +50,6 @@ let showPerfDetails = false;
 
 // start the game and visualization loops
 function start_game() {
-  setInterval(function () {
-    const t0 = performance.now();
-    game.step();
-    simMs = simMs * 0.95 + (performance.now() - t0) * 0.05;
-  }, 20);
-
   // resize canvases on window resize only
   const resizeCanvases = () => {
     const canvas = document.getElementById("frame") as HTMLCanvasElement;
@@ -83,13 +77,16 @@ function start_game() {
     });
   }
 
-  // Use requestAnimationFrame for drawing at the browser's repaint frequency.
+  // Use requestAnimationFrame for simulation + drawing at the browser's repaint frequency.
   const drawLoop = () => {
+    const ts0 = performance.now();
+    game.step();
     const t0 = performance.now();
     redraw();
     const t1 = performance.now();
     overlay();
     const t2 = performance.now();
+    simMs = simMs * 0.95 + (t0 - ts0) * 0.05;
     drawMs = drawMs * 0.95 + (t1 - t0) * 0.05;
     scentMs = scentMs * 0.95 + (t2 - t1) * 0.05;
     requestAnimationFrame(drawLoop);
