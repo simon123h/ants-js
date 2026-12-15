@@ -85,5 +85,6 @@ export function drawScent(context: CanvasRenderingContext2D, scent: Scent): void
   }
 
   buf.ctx.putImageData(buf.imageData, 0, 0);
+  context.imageSmoothingEnabled = false;
   context.drawImage(buf.canvas, 0, 0, w * res, h * res);
 }
