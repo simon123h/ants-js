@@ -4,7 +4,7 @@ import Slowzone from "./objects/slowzone";
 import Sugar from "./objects/sugar";
 import Nest from "./objects/nest";
 import Ant from "./ant";
-import { drawObject, drawScent } from "./render/canvas-renderer";
+import { drawObject, drawScents } from "./render/canvas-renderer";
 
 // global variable for the current game
 // var game = null;
@@ -142,7 +142,7 @@ function overlay() {
   // canvas dimensions are managed on resize; just clear using current size
   context.clearRect(0, 0, canvas.width || window.innerWidth, canvas.height || window.innerHeight);
   if (!game.settings.scent_view) return;
-  for (const a in game.scents) drawScent(context, game.scents[a]);
+  drawScents(context, game.scents);
 
   // draw the ObjectMap (for debugging)
   // game.objMap.draw(context);
