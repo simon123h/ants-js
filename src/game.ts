@@ -58,8 +58,31 @@ export class AntGame {
   step(): void {
     if (this.settings.substeps < 0) this.settings.substeps = 0;
     for (let i = 0; i < this.settings.substeps; i++) {
-      for (const obj of this.objects) obj.step();
+      this.compactObjects();
+      const objCount = this.objects.length;
+      for (let j = 0; j < objCount; j++) {
+        const obj = this.objects[j];
+        if (!obj.deleted) obj.step();
+      }
       for (const a in this.scents) this.scents[a].step();
+    }
+  }
+
+  // compact deleted objects in O(N) and rebuild spatial map if needed
+  private compactObjects(): void {
+    let writeIdx = 0;
+    let removed = false;
+    for (let i = 0; i < this.objects.length; i++) {
+      const obj = this.objects[i];
+      if (obj.deleted) {
+        removed = true;
+      } else {
+        this.objects[writeIdx++] = obj;
+      }
+    }
+    if (removed) {
+      this.objects.length = writeIdx;
+      this.objMap.rebuild(this.objects);
     }
   }
 
@@ -76,13 +99,9 @@ export class AntGame {
     this.objMap.rebuild(this.objects);
   }
 
-  // remove an object from the game
+  // mark an object for removal (compacted on next step)
   remove_object(obj: GameObject): void {
-    const idx = this.objects.indexOf(obj);
-    if (idx !== -1) {
-      this.objects.splice(idx, 1);
-      this.objMap.rebuild(this.objects);
-    }
+    obj.deleted = true;
   }
 
   // get an ant nest from the objects

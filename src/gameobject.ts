@@ -6,6 +6,7 @@ export default class GameObject {
   direction: number;
   width: number;
   height: number;
+  deleted: boolean;
 
   constructor(x?: number, y?: number) {
     this.x = x ?? 0; // x position
@@ -13,6 +14,7 @@ export default class GameObject {
     this.direction = 0; // orientation (rad)
     this.width = 0;
     this.height = 0;
+    this.deleted = false;
   }
 
   // called at every step during the game loop
