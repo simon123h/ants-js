@@ -3,7 +3,7 @@ import { game } from "../game";
 import { respawnEvolvedAnt } from "../evolution";
 import Ant from "../ant";
 
-const FOOD_PER_ANT = 10;
+const FOOD_PER_ANT = 5;
 const MAX_ANTS = 500;
 
 export default class Nest extends GameObject {
