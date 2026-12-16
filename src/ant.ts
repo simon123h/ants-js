@@ -53,9 +53,6 @@ export default class Ant extends GameObject {
       if (this.carriedBy) {
         this.x = this.carriedBy.x;
         this.y = this.carriedBy.y;
-      } else {
-        // Faint sugar-like scent so undertaker ants can find corpses
-        game.scents.sugar.push(this.x, this.y, 0.25);
       }
       return;
     }
