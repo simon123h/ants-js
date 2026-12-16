@@ -133,7 +133,7 @@ export default class Ant extends GameObject {
     const distFactor = this.speed / 3;
     game.scents.ant.push(this.x, this.y, this.scentStrength * 0.25 * distFactor);
     if (this.cargo == "sugar") {
-      const freshness = Math.exp(-this.stats.days_wo_nest / 200);
+      const freshness = Math.exp(-this.stats.days_wo_nest / 800);
       game.scents.sugar.push(this.x, this.y, 3.0 * distFactor * freshness);
     }
     if (this.idle == true) {
