@@ -24,6 +24,7 @@ export class AntGame {
     scent_interval: number;
     sugar_amount: number;
     sugar_count: number;
+    max_ants: number;
   };
   private scentTick: number;
   stats: {
@@ -58,6 +59,7 @@ export class AntGame {
       scent_interval: 4,
       sugar_amount: 250,
       sugar_count: 3,
+      max_ants: 500,
     };
     this.scentTick = 0;
     this.stats = {

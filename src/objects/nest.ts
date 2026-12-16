@@ -4,7 +4,6 @@ import { respawnEvolvedAnt } from "../evolution";
 import Ant from "../ant";
 
 const FOOD_PER_ANT = 5;
-const MAX_ANTS = 500;
 
 export default class Nest extends GameObject {
   scentStrength: number;
@@ -35,7 +34,7 @@ export default class Nest extends GameObject {
           } else {
             let alive = 0;
             for (const a of game.ants) if (!a.dead) alive++;
-            if (alive < MAX_ANTS) {
+            if (alive < game.settings.max_ants) {
               this.food -= FOOD_PER_ANT;
               const child = new Ant(this.x, this.y);
               game.add_object(child);

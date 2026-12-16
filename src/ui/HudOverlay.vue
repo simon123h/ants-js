@@ -26,7 +26,7 @@ const showControls = ref(false);
 const scentView = ref(game.settings.scent_view);
 const windX = ref(game.scents.ant.windX);
 const windY = ref(game.scents.ant.windY);
-const antCount = ref(game.ants.length);
+const maxAnts = ref(game.settings.max_ants);
 const sugarCount = ref(game.settings.sugar_count);
 const sugarAmount = ref(game.settings.sugar_amount);
 
@@ -38,20 +38,9 @@ function stepSugarAmount(delta: number) {
 }
 
 function stepAnts(delta: number) {
-  if (delta > 0) {
-    const nest = game.get_nest();
-    const x = nest ? nest.x : game.width * Math.random();
-    const y = nest ? nest.y : game.height * Math.random();
-    for (let i = 0; i < delta; i++) {
-      game.add_object(new Ant(x, y, 24));
-    }
-  } else {
-    const toRemove = Math.min(-delta, game.ants.length);
-    for (let i = 0; i < toRemove; i++) {
-      game.remove_object(game.ants[i]);
-    }
-  }
-  antCount.value = Math.max(0, antCount.value + delta);
+  const next = Math.max(0, game.settings.max_ants + delta);
+  game.settings.max_ants = next;
+  maxAnts.value = next;
   saveSettings();
 }
 
@@ -74,7 +63,7 @@ function saveSettings() {
       paused: props.state.paused,
       windX: windX.value,
       windY: windY.value,
-      ant_count: antCount.value,
+      max_ants: maxAnts.value,
       sugar_count: sugarCount.value,
       sugar_amount: sugarAmount.value,
     }),
@@ -196,10 +185,10 @@ function stepWindY(delta: number) {
       </div>
 
       <div class="control-row">
-        <span class="control-label">Ants</span>
+        <span class="control-label">Max Ants</span>
         <div class="speed-stepper">
-          <button class="stepper-btn" :disabled="antCount <= 0" @click="stepAnts(-50)">−50</button>
-          <span class="speed-label">{{ antCount }}</span>
+          <button class="stepper-btn" :disabled="maxAnts <= 0" @click="stepAnts(-50)">−50</button>
+          <span class="speed-label">{{ maxAnts }}</span>
           <button class="stepper-btn" @click="stepAnts(50)">+50</button>
         </div>
       </div>

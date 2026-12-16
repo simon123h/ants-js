@@ -100,7 +100,7 @@ function loadSettings() {
     if (typeof s.windY === "number") {
       for (const key in game.scents) game.scents[key].windY = s.windY;
     }
-    if (typeof s.ant_count === "number") initialAntCount = Math.max(0, s.ant_count);
+    if (typeof s.max_ants === "number") game.settings.max_ants = Math.max(0, s.max_ants);
     if (typeof s.sugar_count === "number") game.settings.sugar_count = Math.max(0, s.sugar_count);
     if (typeof s.sugar_amount === "number") game.settings.sugar_amount = Math.max(50, s.sugar_amount);
   } catch {
