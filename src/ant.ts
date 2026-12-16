@@ -93,11 +93,7 @@ export default class Ant extends GameObject {
     // retire unproductive ants individually (lie dead until carried back to nest)
     this.stats.hunger = (this.stats.hunger ?? 0) + 1;
     if (this.stats.hunger > this.maxHunger) {
-      if (this.carryingCorpse) {
-        this.carryingCorpse.carriedBy = null;
-        this.carryingCorpse.isAgent = false;
-        this.carryingCorpse = null;
-      }
+      this.drop_corpse();
       this.cargo = null;
       this.idle = true;
       this.dead = true;
@@ -181,6 +177,17 @@ export default class Ant extends GameObject {
     this.carryingCorpse = corpse;
     corpse.carriedBy = this;
     corpse.isAgent = true;
+    game.objMap.rebuild(game.objects);
+  }
+
+  // drop carried corpse on the ground
+  drop_corpse(): void {
+    if (!this.carryingCorpse) return;
+    this.carryingCorpse.carriedBy = null;
+    this.carryingCorpse.isAgent = false;
+    this.carryingCorpse = null;
+    this.cargo = null;
+    this.idle = true;
     game.objMap.rebuild(game.objects);
   }
 

@@ -18,7 +18,11 @@ export default class Sugar extends GameObject {
   }
 
   detect(ant: any): void {
-    if (!this.deleted && this.amount > 0 && ant.idle) ant.take_sugar(this);
+    if (this.deleted || this.amount <= 0) return;
+    if (ant.cargo === "corpse" && ant.carryingCorpse) {
+      ant.drop_corpse();
+    }
+    if (ant.idle) ant.take_sugar(this);
   }
 
   step(): void {
