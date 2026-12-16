@@ -15,6 +15,7 @@ export default class Ant extends GameObject {
   scentStrength: number;
   dead: boolean;
   maxHunger: number;
+  decayTimer: number;
   carriedBy: Ant | null;
   carryingCorpse: Ant | null;
   stats: {
@@ -42,6 +43,7 @@ export default class Ant extends GameObject {
     this.scentStrength = 0;
     this.dead = false;
     this.maxHunger = 8000 + Math.random() * 4000;
+    this.decayTimer = 0;
     this.carriedBy = null;
     this.carryingCorpse = null;
     this.stats = { score: 0, days_wo_nest: 0 };
@@ -53,6 +55,11 @@ export default class Ant extends GameObject {
       if (this.carriedBy) {
         this.x = this.carriedBy.x;
         this.y = this.carriedBy.y;
+      } else {
+        this.decayTimer++;
+        if (this.decayTimer > 1800) {
+          game.remove_object(this);
+        }
       }
       return;
     }
@@ -220,6 +227,7 @@ export default class Ant extends GameObject {
     if (!nest) return; // Add check
     this.dead = false;
     this.maxHunger = 8000 + Math.random() * 4000;
+    this.decayTimer = 0;
     this.carriedBy = null;
     this.carryingCorpse = null;
     this.isAgent = true;

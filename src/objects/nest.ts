@@ -53,9 +53,7 @@ export default class Nest extends GameObject {
           respawnEvolvedAnt(corpse);
         } else {
           corpse.carriedBy = null;
-          corpse.x = this.x;
-          corpse.y = this.y;
-          this.waitingCorpses.push(corpse);
+          game.remove_object(corpse);
         }
       }
       ant.collision_timeout = 10;
