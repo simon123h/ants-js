@@ -3,7 +3,7 @@ import { game } from "../game";
 import { respawnEvolvedAnt } from "../evolution";
 import type Ant from "../ant";
 
-const FOOD_PER_ANT = 3;
+const FOOD_PER_ANT = 10;
 
 export default class Nest extends GameObject {
   scentStrength: number;
