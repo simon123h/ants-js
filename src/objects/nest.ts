@@ -54,12 +54,20 @@ export default class Nest extends GameObject {
   step(): void {
     game.scents.nest.push(this.x + (Math.random() - 0.5) * 80, this.y + (Math.random() - 0.5) * 80, this.scentStrength);
     // Emergency bootstrap floor: if sugar exists on the map and colony drops below 5 alive ants, respawn one
-    if (this.waitingCorpses.length > 0 && game.settings.sugar_count > 0) {
+    if (game.settings.sugar_count > 0) {
       let alive = 0;
       for (const a of game.ants) if (!a.dead) alive++;
       if (alive < 5) {
-        const waiting = this.waitingCorpses.pop()!;
-        respawnEvolvedAnt(waiting);
+        if (this.waitingCorpses.length > 0) {
+          const waiting = this.waitingCorpses.pop()!;
+          respawnEvolvedAnt(waiting);
+        } else if (this.food >= FOOD_PER_ANT) {
+          const deadAnt = game.ants.find((a) => a.dead && !a.carriedBy);
+          if (deadAnt) {
+            this.food -= FOOD_PER_ANT;
+            respawnEvolvedAnt(deadAnt);
+          }
+        }
       }
     }
   }
