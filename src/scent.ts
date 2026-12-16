@@ -20,7 +20,7 @@ export default class Scent {
     worldWidth: number = typeof window !== "undefined" ? window.innerWidth : 800,
     worldHeight: number = typeof window !== "undefined" ? window.innerHeight : 600,
     diffusivity: number = 0.45,
-    decayRate: number = 0.0025,
+    decayRate: number = 0.006,
     windX: number = 0,
     windY: number = 0,
   ) {
