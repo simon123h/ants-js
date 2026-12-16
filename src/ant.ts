@@ -41,7 +41,7 @@ export default class Ant extends GameObject {
     this.collision_timeout = 0;
     this.scentStrength = 0;
     this.dead = false;
-    this.maxHunger = 4000 + Math.random() * 2000;
+    this.maxHunger = 8000 + Math.random() * 4000;
     this.carriedBy = null;
     this.carryingCorpse = null;
     this.stats = { score: 0, days_wo_nest: 0 };
@@ -219,7 +219,7 @@ export default class Ant extends GameObject {
     const nest = game.get_nest();
     if (!nest) return; // Add check
     this.dead = false;
-    this.maxHunger = 4000 + Math.random() * 2000;
+    this.maxHunger = 8000 + Math.random() * 4000;
     this.carriedBy = null;
     this.carryingCorpse = null;
     this.isAgent = true;

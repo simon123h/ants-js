@@ -94,7 +94,7 @@ describe("AntGame", () => {
       game.add_object(new Ant(nest.x, nest.y, 24));
     }
 
-    for (let i = 0; i < 6005; i++) {
+    for (let i = 0; i < 12005; i++) {
       game.step();
     }
 
