@@ -106,8 +106,8 @@ export default class Scent {
     const data = this.data;
     const temp = this.temp;
     const alpha = Math.min((this.diffusivity * dt) / (this.resolution * this.resolution), 0.25);
-    const cx = Math.max(-0.5, Math.min(0.5, (this.windX * dt) / this.resolution));
-    const cy = Math.max(-0.5, Math.min(0.5, (this.windY * dt) / this.resolution));
+    const cx = Math.max(-0.5, Math.min(0.5, (this.windX * 0.1 * dt) / this.resolution));
+    const cy = Math.max(-0.5, Math.min(0.5, (this.windY * 0.1 * dt) / this.resolution));
     const decay = Math.pow(1 - this.decayRate, dt);
 
     // Boundary cells decay without diffusing out of bounds

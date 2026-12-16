@@ -97,9 +97,9 @@ function faster() {
   }
 }
 
-const WIND_STEP = 0.05;
-const WIND_MIN = -0.2;
-const WIND_MAX = 0.2;
+const WIND_STEP = 0.1;
+const WIND_MIN = -1;
+const WIND_MAX = 1;
 
 function stepWindX(delta: number) {
   const next = Math.max(WIND_MIN, Math.min(WIND_MAX, Number((windX.value + delta).toFixed(2))));
@@ -170,7 +170,7 @@ function stepWindY(delta: number) {
           <span class="control-label">Wind X</span>
           <div class="speed-stepper">
             <button class="stepper-btn" :disabled="windX <= WIND_MIN" @click="stepWindX(-WIND_STEP)">−</button>
-            <span class="speed-label">{{ windX.toFixed(2) }}</span>
+            <span class="speed-label">{{ windX.toFixed(1) }}</span>
             <button class="stepper-btn" :disabled="windX >= WIND_MAX" @click="stepWindX(WIND_STEP)">+</button>
           </div>
         </div>
@@ -178,7 +178,7 @@ function stepWindY(delta: number) {
           <span class="control-label">Wind Y</span>
           <div class="speed-stepper">
             <button class="stepper-btn" :disabled="windY <= WIND_MIN" @click="stepWindY(-WIND_STEP)">−</button>
-            <span class="speed-label">{{ windY.toFixed(2) }}</span>
+            <span class="speed-label">{{ windY.toFixed(1) }}</span>
             <button class="stepper-btn" :disabled="windY >= WIND_MAX" @click="stepWindY(WIND_STEP)">+</button>
           </div>
         </div>
