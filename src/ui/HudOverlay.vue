@@ -108,9 +108,9 @@ function faster() {
   }
 }
 
-const WIND_STEP = 0.25;
-const WIND_MIN = -1;
-const WIND_MAX = 1;
+const WIND_STEP = 0.05;
+const WIND_MIN = -0.2;
+const WIND_MAX = 0.2;
 
 function stepWindX(delta: number) {
   const next = Math.max(WIND_MIN, Math.min(WIND_MAX, Number((windX.value + delta).toFixed(2))));
