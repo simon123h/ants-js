@@ -44,9 +44,9 @@ export class AntGame {
     this._ants = [];
     // array of scents in the game
     this.scents = {
-      ant: new Scent(15, "rgb(255, 0, 0)", 80, this.width, this.height),
-      nest: new Scent(15, "rgb(220, 220, 0)", 30, this.width, this.height),
-      sugar: new Scent(15, "rgb(0, 0, 255)", 37, this.width, this.height),
+      ant: new Scent(15, "rgb(255, 0, 0)", 80, this.width, this.height, 0.45, 0.015),
+      nest: new Scent(15, "rgb(220, 220, 0)", 30, this.width, this.height, 0.45, 0.006),
+      sugar: new Scent(15, "rgb(0, 0, 255)", 37, this.width, this.height, 0.45, 0.006),
     };
 
     // the interval for the game loop
