@@ -46,10 +46,7 @@ let combinedScentBuffer: {
   imageData: ImageData;
 } | null = null;
 
-export function drawScents(
-  context: CanvasRenderingContext2D,
-  scents: { ant: Scent; nest: Scent; sugar: Scent },
-): void {
+export function drawScents(context: CanvasRenderingContext2D, scents: { ant: Scent; nest: Scent; sugar: Scent }): void {
   const { ant, nest, sugar } = scents;
   const w = ant.gridW;
   const h = ant.gridH;

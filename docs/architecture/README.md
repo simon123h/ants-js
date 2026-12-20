@@ -4,18 +4,18 @@ This directory follows the [arc42](https://arc42.org/) template to document the 
 
 ## Table of Contents
 
-1. **Introduction and Goals** *(TBD)*
+1. **Introduction and Goals** _(TBD)_
 2. [Architecture Constraints](./02-constraints.md)
-3. **Context and Scope** *(TBD)*
-4. **Solution Strategy** *(TBD)*
-5. **Building Block View** *(TBD)*
-6. **Runtime View** *(TBD)*
-7. **Deployment View** *(TBD)*
+3. **Context and Scope** _(TBD)_
+4. **Solution Strategy** _(TBD)_
+5. **Building Block View** _(TBD)_
+6. **Runtime View** _(TBD)_
+7. **Deployment View** _(TBD)_
 8. [Crosscutting Concepts](./08-crosscutting-concepts.md)
-9. **Architecture Decisions** *(TBD — consider ADRs in `docs/adr/`)*
-10. **Quality Requirements** *(TBD)*
-11. **Risks and Technical Debt** *(TBD)*
-12. **Glossary** *(TBD)*
+9. **Architecture Decisions** _(TBD — consider ADRs in `docs/adr/`)_
+10. **Quality Requirements** _(TBD)_
+11. **Risks and Technical Debt** _(TBD)_
+12. **Glossary** _(TBD)_
 
 ## High-Level Target Concept
 

@@ -9,6 +9,7 @@ Define the perception, state, and decision boundaries of an autonomous ant agent
 ## 2. Perception Invariants (Hard Rules)
 
 An ant's decision/update step **MUST only** receive local sensory information:
+
 - **Allowed inputs:**
   - Local scent samples from immediate neighbor cells or directional probes (e.g., home scent, food/sugar scent).
   - Immediate collision / terrain state at the ant's current or probed position (e.g., obstacle, slowzone, nest, sugar source).

@@ -79,7 +79,8 @@ function initWorld() {
   resetSimulationState();
   for (let i = 0; i < 2; i++) game.add_object(new Obstacle(game.width * Math.random(), game.height * Math.random()));
   for (let i = 0; i < 1; i++) game.add_object(new Slowzone(game.width * Math.random(), game.height * Math.random()));
-  for (let i = 0; i < game.settings.sugar_count; i++) game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
+  for (let i = 0; i < game.settings.sugar_count; i++)
+    game.add_object(new Sugar(game.width * Math.random(), game.height * Math.random()), true);
   const nest = new Nest(game.width * Math.random(), game.height * Math.random());
   game.add_object(nest, true);
   for (let i = 0; i < initialAntCount; i++) game.add_object(new Ant(nest.x, nest.y, 24));

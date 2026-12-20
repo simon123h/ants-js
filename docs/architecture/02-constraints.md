@@ -3,7 +3,9 @@
 ## Domain Constraints
 
 ### CON-1: Local-Only Agent Perception
+
 Ants are autonomous, locally-acting agents. They **must not** have:
+
 - Long-range vision (beyond their immediate local sensor/probe neighborhood).
 - Any memory of coordinates (no `(x, y)` history, no home vector/odometry).
 - Access to a global coordinate map, global object list, or other ants' internal state.

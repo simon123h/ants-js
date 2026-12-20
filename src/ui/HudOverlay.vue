@@ -134,9 +134,7 @@ function stepWindY(delta: number) {
       <span class="label">FPS</span>
       <span class="value">{{ state.fps }}</span>
     </div>
-    <div v-if="showPerf" class="perf-row">
-      Sim {{ state.simPct }}% · Draw {{ state.drawPct }}% · Scent {{ state.scentPct }}%
-    </div>
+    <div v-if="showPerf" class="perf-row">Sim {{ state.simPct }}% · Draw {{ state.drawPct }}% · Scent {{ state.scentPct }}%</div>
 
     <div class="divider" />
 
@@ -155,13 +153,7 @@ function stepWindY(delta: number) {
         <div class="speed-stepper">
           <button class="stepper-btn" :disabled="state.speed <= SPEED_LEVELS[0]" @click="slower">−</button>
           <span class="speed-label">{{ state.speed }}×</span>
-          <button
-            class="stepper-btn"
-            :disabled="state.speed >= SPEED_LEVELS[SPEED_LEVELS.length - 1]"
-            @click="faster"
-          >
-            +
-          </button>
+          <button class="stepper-btn" :disabled="state.speed >= SPEED_LEVELS[SPEED_LEVELS.length - 1]" @click="faster">+</button>
         </div>
       </div>
 
@@ -232,7 +224,10 @@ function stepWindY(delta: number) {
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #e8edf2;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 13px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   user-select: none;

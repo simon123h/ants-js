@@ -9,6 +9,7 @@ Define how ant behavioral parameters ("brain") evolve over time so productive an
 ## 2. Evolvable Genome ("Brain")
 
 Each ant carries a set of heritable behavioral parameters, such as:
+
 - `probeLength` / sensor distance
 - `wanderJitter` / exploration noise (controls the balance between exploring new paths and strictly following existing scent trails)
 - Turn / exploration angles
