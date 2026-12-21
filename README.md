@@ -1,5 +1,7 @@
 # Ants Simulation (ants-js)
 
+[![CI](https://github.com/simon123h/ants-js/actions/workflows/ci.yml/badge.svg)](https://github.com/simon123h/ants-js/actions/workflows/ci.yml)
+
 A JavaScript-based simulation of ant colony behavior driven by scent trails.
 
 ## Features
