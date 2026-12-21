@@ -1,6 +1,5 @@
 import GameObject from "./gameobject";
 import { game } from "./game";
-import { respawnEvolvedAnt } from "./evolution";
 import Sugar from "./objects/sugar";
 
 // Class for ants

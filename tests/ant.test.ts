@@ -3,7 +3,6 @@ import Ant from "../src/ant";
 import { game } from "../src/game";
 import Sugar from "../src/objects/sugar";
 import Nest from "../src/objects/nest";
-import Resources from "../src/resources";
 
 describe("Ant", () => {
   beforeEach(() => {

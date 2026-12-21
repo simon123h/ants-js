@@ -178,10 +178,6 @@ window.onload = function () {
 let simMs = 0;
 let drawMs = 0;
 let scentMs = 0;
-let simPct = 0;
-let drawPct = 0;
-let scentPct = 0;
-let showPerfDetails = false;
 
 // start the game and visualization loops
 function start_game() {
@@ -233,7 +229,6 @@ function start_game() {
 
 let frameCount = 0;
 let lastFpsTime = performance.now();
-let currentFps = 0;
 
 // draw all objects in the game
 function redraw() {

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { AntGame, game } from "../src/game";
 import GameObject from "../src/gameobject";
 import Nest from "../src/objects/nest";
